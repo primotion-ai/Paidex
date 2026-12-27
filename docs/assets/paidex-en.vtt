@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00.350 --> 00:03.720
+Dexterous manipulation with Paidex
+
+00:04.380 --> 00:07.660
+Paidex learns dexterous manipulation
+from dense interaction captions.
+
+00:08.130 --> 00:11.800
+Pretraining draws on 200,000 hours of
+first-person human demonstrations.
+
+00:12.250 --> 00:16.000
+Each caption describes the
+scene and what each hand does.
+
+00:16.250 --> 00:21.700
+Seven successive captions track how
+the hands fold and stack a napkin.
+
+00:22.170 --> 00:25.380
+Same remote, same view. Change the requested hand.
+
+00:25.630 --> 00:29.820
+Dense training captions raise the paired
+hand-selection pass rate from 13.17% to 55.34%.
+
+00:30.140 --> 00:32.910
+Paidex can start with ten
+robot demonstrations per task.
+
+00:33.200 --> 00:35.780
+With ten demonstrations per task,
+Paidex averages 28.3% success.
+
+00:35.900 --> 00:38.370
+With fifty, π₀.₅ averages 10.0%.
+
+00:38.720 --> 00:42.600
+Paidex leads on all six tasks.
+
+00:43.150 --> 00:47.840
+In simulation, Paidex averages
+50.3% success on HandsOn Core-50.
+
+00:48.080 --> 00:51.820
+On Bench2Dex, mean success
+reaches 61.77% across 26 tasks.
+
+00:52.150 --> 00:55.200
+One policy drives seven hand designs.
+The clips align at task completion.
+
+00:55.250 --> 00:58.840
+Each pair of bars compares mean success on six tasks.
+
+00:59.000 --> 00:59.970
+On the robot
+
+01:00.080 --> 01:02.880
+Lower the drink into the bag.
+
+01:02.940 --> 01:05.840
+Grasp both sides and close the bag.
+
+01:06.080 --> 01:09.840
+Pull the collar across the hanger and lift the shirt.
+
+01:10.100 --> 01:11.920
+Hold the cucumber steady and peel it.
+
+01:12.060 --> 01:15.850
+Pinch the strip and carry it to the glass.
+
+01:16.060 --> 01:19.880
+The bit engages the screw,
+drives it down and lifts away.
+
+01:20.050 --> 01:21.950
+Press the cap onto the pen.
+
+01:22.120 --> 01:24.740
+Selected real-world demonstrations
+
+01:25.340 --> 01:29.400
+Paidex  ·  Primotion

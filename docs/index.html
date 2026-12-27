@@ -48,7 +48,7 @@
     <script defer src="yuheng.js"></script>
     <link rel="stylesheet" href="trials.css" />
     <link rel="stylesheet" href="film.css" />
-    <script defer src="film.js"></script>
+    <script defer src="film.js?v=a15bb44e102d"></script>
     <script defer src="trials.js"></script>
     <script defer src="results.js?v=pdf-1a3a69e56b8e"></script>
     <link rel="stylesheet" href="packing.css" />
@@ -176,8 +176,8 @@
                 <strong id="main-name">Milk tea packing</strong
                 ><span id="main-clock">00:00 / 00:15</span>
               </div>
-              <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 35 seconds" aria-haspopup="dialog">
-                <svg aria-hidden="true"><use href="#play" /></svg><span>Watch </span>Film<small>1:35</small>
+              <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 30 seconds" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#play" /></svg><span>Watch </span>Film<small>1:30</small>
               </button>
               <button type="button" id="source-trial">Full trial ↗</button>
               <button id="open-main" class="icon" aria-label="Expand demonstration">
@@ -288,6 +288,7 @@
                 super-resolution to enhance detail at 1440p. Each step shows its playback speed.
                 Rings mark the objects involved. Where available, Full trial opens the corresponding
                 moment in the continuous recording. Select From start for the original timing.
+                The project film includes music and sound effects added in post-production.
               </p>
             </details>
           </section>
@@ -1493,19 +1494,22 @@
       <div class="overview-heading">
         <span class="micro">Paidex</span>
         <h2 id="movie-name">Project film</h2>
-        <a id="save-film" href="assets/paidex.mp4" aria-label="Download project film" download="Paidex.mp4">
-          <span>Download</span>
+        <a id="save-film" href="assets/paidex.mp4?v=8b48283a4b0f" aria-label="Download project film in 1440p" download="Paidex-Project-Film-1440p.mp4">
+          <span>Download 1440p</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
         </a>
         <button class="icon" id="exit-film" aria-label="Close project film" autofocus>
           <svg><use href="#close" /></svg>
         </button>
       </div>
-      <video id="report-film" aria-label="Paidex research overview with real robot trials, human video and projected hand motion" playsinline muted controls preload="none" width="1920" height="1080"></video>
+      <video id="report-film" aria-label="Paidex project film with dense captions, simulation results and real robot demonstrations" playsinline controls preload="none" width="2560" height="1440">
+        <track kind="subtitles" label="English" srclang="en" src="assets/paidex-en.vtt?v=8b48283a4b0f" />
+        <track kind="subtitles" label="简体中文" srclang="zh" src="assets/paidex-zh.vtt?v=8b48283a4b0f" />
+      </video>
       <div class="overview-controls">
         <label for="movie-story">Chapter</label>
         <select id="movie-story" aria-label="Select film chapter"></select>
-        <button id="movie-visit" class="under" type="button">Open recording</button>
+        <button id="movie-visit" class="under" type="button">Browse demos ↗</button>
       </div>
     </dialog>
     <dialog id="trials" aria-labelledby="trials-heading">
