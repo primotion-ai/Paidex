@@ -1,9 +1,8 @@
 /* The group code is black on white and includes its own four-module quiet zone. */
-:is(.wechat-nav, .wechat-film, .wechat-text, .wechat-rail, .wechat-kicker) svg {
+:is(.wechat-nav, .wechat-text, .wechat-rail, .wechat-kicker) svg {
   width: 21px;
   height: 19px;
 }
-.wechat-film svg { color: #ffb488; }
 .wechat-nav {
   display: inline-flex;
   justify-content: center;
@@ -39,18 +38,6 @@
   header .quote { gap: 6px; padding-inline: 7px; }
   header .brand img { width: 88px; }
 }
-@media (min-aspect-ratio: 5/4) and (max-width: 1190px), (max-height: 500px) {
-  .wechat-film { aspect-ratio: 1; padding-inline: 0; justify-content: center; }
-  .wechat-film span { display: none; }
-}
-@media (max-height: 500px) and (max-width: 410px) {
-  .wechat-film { display: none; }
-}
-@media (max-width: 355px) and (min-height: 501px) {
-  .film-actions { gap: 8px; }
-  #enter-project, .wechat-film { padding-inline: 12px; gap: 7px; }
-}
-
 .wechat-card {
   display: flex;
   align-items: center;

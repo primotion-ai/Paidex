@@ -14,18 +14,19 @@
 #replay-film svg { color: var(--red); }
 #open-overview { display: inline-flex; align-items: center; }
 #main, #top { scroll-margin-top: -24px; }
-header[tabindex="-1"]:focus { outline: none; }
+#main:focus { outline: none; }
 
 /* Opening film. Its frame and transport always fit in one viewport. */
 #project-film {
   --rail: clamp(76px, 9dvh, 96px);
   --edge: clamp(18px, 3.2vw, 72px);
-  --stage: #161310;
+  --stage: #141311;
   position: relative;
   isolation: isolate;
   container-type: inline-size;
-  height: 100vh;
-  height: 100dvh;
+  --mast: var(--top);
+  height: calc(100vh - var(--mast));
+  height: calc(100dvh - var(--mast));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,7 +65,7 @@ header[tabindex="-1"]:focus { outline: none; }
   align-items: center;
   gap: 10px;
 }
-#enter-project, .wechat-film {
+#enter-project {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -78,7 +79,7 @@ header[tabindex="-1"]:focus { outline: none; }
   font: 550 14px/1 var(--sans);
 }
 #enter-project svg { color: #ffb488; width: 17px; height: 17px; }
-#enter-project:hover, .wechat-film:hover { background: #ffd4ad17; border-color: #f2ceb58c; }
+#enter-project:hover { background: #ffd4ad17; border-color: #f2ceb58c; }
 @media(prefers-reduced-motion:no-preference) {
   #enter-project svg { animation: down-cue 2.7s ease-in-out infinite; }
   @keyframes down-cue { 0%,60%,100% { transform: translateY(0); } 75% { transform: translateY(3px); } }
@@ -155,7 +156,7 @@ header[tabindex="-1"]:focus { outline: none; }
 #project-film .film-bar .film-story { max-width: 24vw; }
 #film-clock { font-size: 11px; }
 #movie-visit { font-weight: 500; border-color: #ffffff30; }
-#project-film:fullscreen { background: #090807; }
+#project-film:fullscreen { --mast: 0px; background: #090807; }
 @media (max-width: 1079px) {
   #project-film { --rail: 74px; --edge: clamp(14px,3.2vw,32px); }
   #movie-visit { font-size: 0; padding: 0; border: none; }
@@ -170,7 +171,7 @@ header[tabindex="-1"]:focus { outline: none; }
   #chapter-name { font-size: 13px; }
   #film-clock { font-size: 10px; }
   .film-actions { bottom: 10px; gap: 6px; }
-  #enter-project, .wechat-film { min-height: 34px; padding-inline: 11px; font-size: 12px; gap: 6px; }
+  #enter-project { min-height: 34px; padding-inline: 11px; font-size: 12px; gap: 6px; }
 }
 @media (max-width: 625px) and (min-aspect-ratio: 5/4), (max-width: 625px) and (max-height: 500px) {
   #enter-project { font-size: 0; gap: 0; width: 34px; padding: 0; justify-content: center; }
@@ -179,23 +180,23 @@ header[tabindex="-1"]:focus { outline: none; }
 @media (max-aspect-ratio: 5/4) and (min-height: 501px) {
   #project-film {
     --rail: clamp(65px,10dvh,83px);
-    --spare: calc(100dvh - 56.25vw - var(--rail));
-    background: radial-gradient(ellipse at 45% 42%, #31261e 0%, #171310 68%, #110f0d 100%);
+    --frame-height: min(56.25vw, calc(100dvh - var(--mast) - var(--rail) - 112px));
+    --spare: calc(100dvh - var(--mast) - var(--frame-height) - var(--rail));
+    background: radial-gradient(ellipse at 48% 46%, #28221c 0%, var(--stage) 69%);
   }
-  #report-film { height: 56.25vw; }
+  #report-film { height: var(--frame-height); }
   .film-mast {
     position: absolute;
     inset: 0 var(--edge) auto;
     height: calc(var(--spare) / 2);
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     color: #dcc7b6;
     font: 500 11px/1.3 var(--mono);
     text-transform: uppercase;
     letter-spacing: .13em;
   }
-  .film-mast img { width: clamp(95px,19vw,136px); }
   .film-mast span { display: flex; align-items: center; gap: 13px; }
   .film-mast i { width: 22px; height: 1px; background: #df986f; }
   #project-film .film-bar .film-story { max-width: none; }
@@ -241,4 +242,66 @@ header[tabindex="-1"]:focus { outline: none; }
   .hero.wide { padding-block: 19px 24px; gap: 17px; }
   .hero .intro h1 { font-size: 60px; margin-block: 8px; }
   .intro .dek { margin-block: 10px 14px; font-size: 14px; }
+}
+
+/* Keep report sections visible above the film, including in narrow windows. */
+@media (max-width: 760px) {
+  :root { --top: 96px; }
+  header .wide.bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: 55px 41px;
+    row-gap: 0;
+  }
+  header .brand { grid-area: 1 / 1; }
+  header .wechat-nav { grid-area: 1 / 2; }
+  header .quote { grid-area: 1 / 3; }
+  header #menu { display: none; }
+  header #navigation {
+    grid-area: 2 / 1 / 3 / 4;
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: none;
+  }
+  header #navigation a { padding: 0; font-size: clamp(10.5px,3.15vw,14px); }
+  header #navigation a.here:after { display: block; }
+}
+@media (max-width: 760px) and (max-height: 500px) {
+  :root { --top: 74px; }
+  header .wide.bar { grid-template-rows: 41px 33px; }
+  header .wide.bar .brand img { width: 82px; }
+  header #navigation a { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* One navigation bar follows the transition from the film to the report. */
+header.over-film {
+  color: #fff9f1;
+  background-color: #141311;
+  border-bottom-color: #ffffff18;
+}
+header.over-film #navigation a { color: #e6e0db; }
+header.over-film #navigation a:is(:hover,:focus-visible,.here) { color: #ffaf80; }
+header.over-film #navigation a.here:after { background-color: #ff9669; }
+header.over-film :is(.wechat-nav,.quote) {
+  background-color: transparent;
+  color: #fff3e9;
+  border-color: #f3d0bb47;
+}
+header.over-film .wechat-nav { color: #ffb68e; background-color: #f49d6510; }
+header.over-film :is(.wechat-nav,.quote):hover { border-color: #ffb48999; background-color: #f7a57422; }
+@media (prefers-reduced-motion: no-preference) {
+  header, header #navigation a, header #navigation a:after, header :is(.quote, .wechat-nav) {
+    transition: background-color .42s ease-in-out, color .36s ease-in-out, border-color .42s ease-in-out;
+  }
 }

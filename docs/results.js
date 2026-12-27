@@ -18,7 +18,7 @@
     real: {
       name: "Real robot",
       scope: "6 tasks",
-      metric: "Paidex RL · Mean success",
+      metric: "Paidex RL · Mean full-task success",
       unit: "%",
       deltaUnit: "pp",
       baseline: "π₀.₅",
@@ -26,7 +26,7 @@
       table: 14,
       page: 16,
       intro:
-        "Paidex RL averaged 66.7% success versus 10.0% for π₀.₅, a 56.7 percentage point gap. The table also shows the gain from reinforcement learning over Paidex SFT.",
+        "With 50 demonstrations per task, supervised fine-tuning yielded 53.3% mean success for Paidex and 10.0% for π₀.₅. Paidex reached 66.7% after additional robot rollouts, expert corrections and reinforcement learning.",
       columns: ["Task", "π₀.₅", "Paidex SFT", "Paidex RL", "RL − SFT (pp)"],
       rows: [
         [tasks[0], 30, 80, 90, "+10"],
@@ -39,13 +39,13 @@
       ],
       text: "Success rates (%) over 10 trials per task and policy. Both supervised policies use 50 demonstrations per task. Paidex RL starts from Paidex SFT and uses additional rollouts and expert corrections. We average task gains before rounding.",
       highlight: [3],
-      label: "Policy comparison",
+      label: "50 demos · Post-training",
       extra: {
-        label: "Demonstration budget",
+        label: "SFT only",
         table: 13,
         page: 15,
         intro:
-          "With ten demonstrations per task, Paidex outperformed π₀.₅ trained with fifty on every task.",
+          "With supervised fine-tuning alone, Paidex completed 17 of 60 trials with 10 demonstrations per task and 32 of 60 with 50. With 10 demonstrations, it outperformed π₀.₅ trained on 50 on every task.",
         columns: ["Task", "π₀.₅ · 10", "Paidex · 10", "π₀.₅ · 50", "Paidex · 50"],
         rows: [
           [tasks[0], 0, 40, 30, 80],
@@ -56,7 +56,7 @@
           [tasks[5], 10, 40, 20, 70],
           ["Mean", "1.7", "28.3", "10.0", "53.3"],
         ],
-        text: "Each column gives full-task success (%) after supervised fine-tuning on 10 or 50 demonstrations per task. Each policy and budget is evaluated over 10 trials per task.",
+        text: "Full-task success (%) after supervised fine-tuning (SFT). Column labels give demonstrations per task. We ran 10 trials per task and setting on a dual-arm Tianji robot with a Wuji Hand 2 on each arm. Success requires completing every stage.",
         highlight: [2, 4],
       },
     },
@@ -190,6 +190,20 @@
     },
   };
 
+  // Compare the two reported settings without attributing the difference to demonstration count.
+  const trainingSettings = {
+    label: "10 vs. 50 demos + RL",
+    table: "13–14",
+    sources: [metrics.real.extra, metrics.real],
+    columns: ["Task", "Paidex SFT · 10", "Paidex SFT + RL · 50", "Paidex SFT · 50", "π₀.₅ · 10", "π₀.₅ · 50"],
+    rows: metrics.real.extra.rows.map(([task, pi10, sft10, pi50, sft50], i) =>
+      [task, sft10, metrics.real.rows[i][3], sft50, pi10, pi50]),
+    intro: "Paidex averaged 28.3% after supervised fine-tuning (SFT) on 10 demonstrations per task. With 50 demonstrations per task, it averaged 53.3% after SFT and 66.7% after additional reinforcement learning (RL).",
+    text: "Full-task success (%) over 10 trials per task and setting. The numbers 10 and 50 refer to demonstrations per task. The RL policy also used autonomous rollouts and 10–30 additional expert-corrected trajectories per task. The highlighted settings differ in both demonstration count and post-training.",
+    highlight: [1, 2],
+  };
+  const budgetTasks = trainingSettings.rows.slice(0, -1);
+  const budgetMeans = trainingSettings.rows.at(-1);
   const physicalOrder = ["hang","lift","pack","cap","uncap","plug"];
   const breakdown = physicalOrder.flatMap((key,index) =>
     stageScores[key].map(([stage, cue, baseline, supervised, policy]) => ({
@@ -243,7 +257,7 @@
       const x = 66.5 + i * 57.2;
       parts += group(
         i,
-        `${task} · π₀.₅ ${pi}% → Paidex RL ${rl}% (+${rl - pi} pp)`,
+        `${task} · π₀.₅ (50 demos) ${pi}% · Paidex (50 demos + RL) ${rl}%`,
         rect(x - 18, axis - pi * scale, 15, pi * scale, "sand grow") +
           txt(x - 10.5, axis - pi * scale - 6, pi + "%", "value") +
           rect(x + 1, axis - rl * scale, 15, rl * scale, "primary-fill grow") +
@@ -400,7 +414,31 @@
       <span class="plot-box">${plots[key](m)}<span class="plot-tip" aria-hidden="true" hidden></span></span>
     </button>`;
   }
-  board.innerHTML = keys.map(scoreCard).join("");
+  function budgetChart() {
+    const rows = budgetTasks.map(([name, low, high], i) =>
+      `<span class="budget-task" style="--step:${i};--low:${low}%;--high:${high}%">
+         <span>${name}</span>
+         <span class="budget-axis"><span class="budget-range sweep"></span></span>
+         <span class="budget-rate">${low}% <span>→</span> <b>${high}%</b></span>
+       </span>`
+    ).join("");
+    return `<button type="button" class="suite budget-study" aria-haspopup="dialog"
+      aria-label="Paidex on six real-world tasks. 10 demonstrations per task with SFT, ${budgetMeans[1]}%. 50 demonstrations per task with SFT, additional rollouts, expert corrections and RL, ${budgetMeans[2]}%. Compare Tables 13 and 14.">
+      <span class="budget-copy">
+        <span class="budget-kicker">Paidex · Six real-world tasks</span>
+        <span class="budget-title">Mean full-task success</span>
+        <span class="budget-summary">
+          <span class="budget-point"><span class="budget-label">10 demos · SFT</span><b>${budgetMeans[1]}%</b><span class="budget-count">17 of 60 trials</span></span>
+          <span class="budget-arrow">→</span>
+          <span class="budget-point"><span class="budget-label">50 demos · SFT + RL</span><b>${budgetMeans[2]}%</b><span class="budget-count">40 of 60 trials</span></span>
+        </span>
+        <span class="budget-note">Demonstrations are per task. The RL policy also used extra robot rollouts and expert corrections.</span>
+        <span class="budget-link">View training details · Tables 13 &amp; 14 ${symbol("expand")}</span>
+      </span>
+      <span class="budget-tasks" aria-hidden="true">${rows}</span>
+    </button>`;
+  }
+  board.innerHTML = budgetChart() + keys.map(scoreCard).join("");
   const noMotion = matchMedia("(prefers-reduced-motion: reduce)");
   if ("IntersectionObserver" in window && !noMotion.matches) {
     const reveal = new IntersectionObserver(
@@ -416,7 +454,7 @@
     all(".suite", board).forEach((el) => reveal.observe(el));
   }
   let chosen = "real",
-    sub = 0;
+    sub = 3;
   function filmLink(m,r,i,j,value) {
     if (chosen!=="real" || r[0]==="Mean") return value;
     const stage = m===byStage;
@@ -477,21 +515,25 @@
   };
   window.addEventListener("resize", columnHint);
   function showTable(root, focus = "") {
-    const m = metrics[chosen],
-      active = sub===2 && chosen==="real" ? byStage : sub && m.extra ? m.extra : m;
+    const m = metrics[chosen];
+    const tabs = chosen === "real" ? [m, m.extra, byStage, trainingSettings] : [m, m.extra];
+    const active = tabs[sub] || m;
     const choice = (key, caption, sel) =>
       `<button type="button" data-choice="${key}" aria-pressed="${sel}">${caption}</button>`;
     const [value, label] =
-      sub===2 && chosen==="real"
+      active === trainingSettings
+        ? [budgetMeans[1] + "% → " + budgetMeans[2] + "%", "Mean success"]
+        : sub===2 && chosen==="real"
         ? ["11 / 15", "Stages improved"]
         : sub && chosen === "real"
-        ? [m.extra.rows.at(-1)[2] + "%", "Paidex · 10 demos"]
+        ? [m.extra.rows.at(-1)[2] + "%", "Paidex SFT · 10 demos"]
         : sub && chosen === "bench"
           ? [m.rows[0].at(-2) + "%", "Mean success"]
           : [scores(chosen).score + m.unit, m.metric];
     const allTabs = keys.map((key) => choice(key, metrics[key].name, key === chosen)).join("");
+    const order = chosen === "real" ? [3, 1, 0, 2] : [0, 1];
     const variants = m.extra
-      ? `<div class="subtables" role="group" aria-label="Breakdown">${choice("0", m.label, !sub)}${choice("1", m.extra.label, sub===1)}${chosen==="real"?choice("2",byStage.label,sub===2):""}</div>`
+      ? `<div class="subtables" role="group" aria-label="Breakdown">${order.map(i => choice(i, tabs[i].label, sub === i)).join("")}</div>`
       : "";
     root.innerHTML = `<div class="bench-menu" role="group" aria-label="Choose a benchmark">${allTabs}</div>
       <div class="detail-report" aria-live="polite">
@@ -503,7 +545,7 @@
         <p class="table-desc">${active.text}</p>
       </div>
       <div class="results-actions">
-        <a href="Paidex.pdf?v=1a3a69e56b8e#page=${active.page}" target="_blank" rel="noopener">Paper · Table ${active.table} ${symbol("ext")}</a>
+        ${(active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=1a3a69e56b8e#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
         <button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>
       </div>`;
@@ -524,7 +566,7 @@
         const val = btn.dataset.choice;
         if (keys.includes(val)) {
           chosen = val;
-          sub = 0;
+          sub = val === "real" ? 3 : 0;
         } else sub = Number(val);
         showTable(root, val);
       }),
@@ -535,7 +577,15 @@
     if (focus) root.querySelector('[data-choice="' + focus + '"]').focus({ preventScroll: true });
   }
 
-  all(".suite", board).forEach((card) => {
+  function openResults(key, tab = 0) {
+    chosen = key;
+    sub = tab;
+    showTable(inspector);
+    details.showModal();
+    details.scrollTop = 0;
+  }
+  board.querySelector(".budget-study").onclick = () => openResults("real", 3);
+  all(".suite[data-suite]", board).forEach((card) => {
     const tip = card.querySelector(".plot-tip");
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse") return;
@@ -545,12 +595,8 @@
     });
     card.addEventListener("pointerleave", () => (tip.hidden = true));
     card.addEventListener("click", () => {
-      chosen = card.dataset.suite;
-      sub = 0;
       tip.hidden = true;
-      showTable(inspector);
-      details.showModal();
-      details.scrollTop = 0;
+      openResults(card.dataset.suite);
     });
   });
   byId("close-result").onclick = () => details.close();

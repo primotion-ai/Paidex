@@ -26,19 +26,21 @@ Same remote, same view. Change the requested hand.
 Dense training captions raise the paired
 hand-selection pass rate from 13.17% to 55.34%.
 
-00:30.140 --> 00:32.910
-Paidex can start with ten
-robot demonstrations per task.
+00:30.140 --> 00:32.930
+10 demos per task for SFT alone.
+50 for SFT followed by RL.
 
-00:33.200 --> 00:35.780
-With ten demonstrations per task,
-Paidex averages 28.3% success.
+00:33.040 --> 00:36.020
+Paidex SFT averaged 28.3% success.
+Paidex SFT plus RL reached 66.7%.
 
-00:35.900 --> 00:38.370
-With fifty, π₀.₅ averages 10.0%.
+00:36.060 --> 00:38.440
+RL used extra robot rollouts
+and expert corrections.
 
-00:38.720 --> 00:42.600
-Paidex leads on all six tasks.
+00:38.570 --> 00:42.740
+With 50 demos, π₀.₅ averaged 10.0%.
+Paidex led on all six tasks.
 
 00:43.150 --> 00:47.840
 In simulation, Paidex averages

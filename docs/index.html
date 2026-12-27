@@ -19,7 +19,7 @@
       property="og:image"
       content="https://primotion-ai.github.io/Paidex/assets/recordings/pack.jpg"
     />
-    <script defer fetchpriority="high" src="film.js?v=fa0afb98970f"></script>
+    <script defer fetchpriority="high" src="film.js?v=e5a934c51cb7"></script>
     <link rel="icon" href="assets/figures/mark.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -29,7 +29,7 @@
       crossorigin
     />
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="page.css?v=43d95bd16c76" />
     <link rel="stylesheet" href="reaches.css"/>
     <script defer src="wechat.js?v=fcb7abab8bfd"></script>
     <script defer src="assets/reaches/pairs.js"></script>
@@ -37,10 +37,10 @@
     <link rel="stylesheet" href="order.css" />
     <link rel="stylesheet" href="resources.css" />
     <script defer src="order.js"></script>
-    <script defer src="assets/recordings.js"></script>
-    <script defer src="assets/moments.js?v=hero11-v8"></script>
+    <script defer src="assets/recordings.js?v=e871d2858f3f"></script>
+    <script defer src="assets/moments.js?v=eb170b971bef"></script>
     <script defer src="closeup.js"></script>
-    <script defer src="page.js?v=7af76b8b97fe"></script>
+    <script defer src="page.js?v=fe3b0666a23c"></script>
     <link rel="stylesheet" href="evidence.css"/>
     <script defer src="assets/scaling.js"></script>
     <script defer src="evidence.js?v=pdf-1a3a69e56b8e"></script>
@@ -49,14 +49,14 @@
     <link rel="stylesheet" href="yuheng.css"/>
     <script defer src="yuheng.js"></script>
     <link rel="stylesheet" href="trials.css" />
-    <link rel="stylesheet" href="film.css?v=dc9aa4791476" />
+    <link rel="stylesheet" href="film.css?v=a2ac822915b2" />
     <script defer src="trials.js"></script>
-    <script defer src="results.js?v=pdf-1a3a69e56b8e"></script>
+    <script defer src="results.js?v=bc6cc3566220"></script>
     <link rel="stylesheet" href="packing.css" />
     <script defer src="packing.js"></script>
     <link rel="stylesheet" href="benchmark.css" />
     <script defer src="benchmark.js"></script>
-    <link rel="stylesheet" href="captions.css" />
+    <link rel="stylesheet" href="captions.css?v=ab580428ea45" />
     <script defer src="assets/interactions.js"></script>
     <script defer src="assets/bookmarks.js"></script>
     <script defer src="hand-view.js"></script>
@@ -70,7 +70,7 @@
     <script defer src="assets/observation/motion.js"></script>
     <script defer src="viewpoint.js"></script>
     <link rel="stylesheet" href="films.css?v=hero11-v8" />
-    <link rel="stylesheet" href="wechat.css?v=5a51a1ea3a4e" />
+    <link rel="stylesheet" href="wechat.css?v=bda6b612679d" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
@@ -107,15 +107,42 @@
       <symbol id="burger" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
     </svg>
     <a href="#main" class="skip">Skip to research</a>
+    <header class="over-film">
+      <div class="wide bar">
+        <a href="#top" class="brand" aria-label="Primotion, return to top"
+          ><img src="assets/figures/primotion.svg" alt="Primotion"
+        /></a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#top" class="here">Overview</a><a href="#demos">Demos</a
+          ><a href="#method">Captions</a><a href="#data">Data</a><a href="#policy">Method</a
+          ><a href="#results">Results</a>
+        </nav>
+        <button class="wechat-nav" data-show-wechat type="button" aria-label="WeChat group" aria-haspopup="dialog" aria-controls="wechat-dialog" title="WeChat group" hidden>
+          <svg aria-hidden="true"><use href="#wechat-icon"/></svg><span>WeChat</span>
+        </button>
+        <a class="quote" href="#citation"
+          ><svg><use href="#citeIcon" /></svg>Cite</a
+        >
+        <button
+          id="menu"
+          class="icon"
+          aria-label="Menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg><use href="#burger" /></svg>
+        </button>
+      </div>
+      <div id="read-progress"></div>
+    </header>
     <section id="project-film" aria-label="Paidex project film">
       <div class="film-mast" aria-hidden="true">
-        <img src="assets/figures/primotion.svg" alt="" />
         <span>Paidex <i></i> Project film</span>
       </div>
       <video id="report-film" aria-label="Paidex project film" playsinline preload="none"
-        poster="assets/paidex-film.jpg" width="2560" height="1440">
-        <track kind="subtitles" label="English" srclang="en" src="assets/paidex-en.vtt?v=8b48283a4b0f" />
-        <track kind="subtitles" label="简体中文" srclang="zh" src="assets/paidex-zh.vtt?v=8b48283a4b0f" />
+        poster="assets/paidex-film.jpg?v=316dea491a4f" width="3840" height="2160">
+        <track kind="subtitles" label="English" srclang="en" src="assets/paidex-en.vtt?v=699625656156" />
+        <track kind="subtitles" label="简体中文" srclang="zh" src="assets/paidex-zh.vtt?v=52ecfc1b116e" />
       </video>
       <div class="film-bar">
         <button type="button" id="film-toggle" class="circle" aria-label="Play project film">
@@ -146,8 +173,8 @@
             <option value="zh">简体中文</option>
           </select>
         </label>
-        <a id="save-film" href="assets/paidex.mp4?v=8b48283a4b0f" aria-label="Download project film in 1440p"
-          title="Download 1440p" download="Paidex-Project-Film-1440p.mp4">
+        <a id="save-film" href="assets/paidex.mp4?v=cb356c69e39d" aria-label="Download project film in 4K"
+          title="Download 4K" download="Paidex-Project-Film-4K.mp4">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
         </a>
         <button type="button" id="expand-film" aria-label="Expand project film" title="Full screen">
@@ -158,44 +185,13 @@
         <output id="film-tip" hidden aria-hidden="true"></output>
       </div>
       <div class="film-actions">
-        <button id="enter-project" type="button" aria-controls="main">
-          Explore Paidex
+        <button id="enter-project" type="button" aria-label="Read the technical report" aria-controls="main">
+          Read the report
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
-        </button>
-        <button class="wechat-film" type="button" data-show-wechat aria-label="WeChat group" aria-haspopup="dialog" aria-controls="wechat-dialog" title="WeChat group" hidden>
-          <svg aria-hidden="true"><use href="#wechat-icon"/></svg><span>WeChat</span>
         </button>
       </div>
     </section>
-    <header tabindex="-1">
-      <div class="wide bar">
-        <a href="#top" class="brand" aria-label="Primotion, return to top"
-          ><img src="assets/figures/primotion.svg" alt="Primotion"
-        /></a>
-        <nav id="navigation" aria-label="Main">
-          <a href="#top" class="here">Overview</a><a href="#demos">Demos</a
-          ><a href="#method">Captions</a><a href="#data">Data</a><a href="#policy">Method</a
-          ><a href="#results">Results</a>
-        </nav>
-        <button class="wechat-nav" data-show-wechat type="button" aria-label="WeChat group" aria-haspopup="dialog" aria-controls="wechat-dialog" title="WeChat group" hidden>
-          <svg aria-hidden="true"><use href="#wechat-icon"/></svg><span>WeChat</span>
-        </button>
-        <a class="quote" href="#citation"
-          ><svg><use href="#citeIcon" /></svg>Cite</a
-        >
-        <button
-          id="menu"
-          class="icon"
-          aria-label="Menu"
-          aria-controls="navigation"
-          aria-expanded="false"
-        >
-          <svg><use href="#burger" /></svg>
-        </button>
-      </div>
-      <div id="read-progress"></div>
-    </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero wide" id="top" aria-label="Paidex overview">
         <div class="intro">
           <div class="eyebrow"><span></span> Primotion Team</div>
@@ -237,7 +233,7 @@
               preload="metadata"
               width="2560"
               height="1440"
-              poster="assets/moments/milk-tea-1440p.jpg"
+              poster="assets/moments/milk-tea-2160p.jpg?v=5be25232a381"
               aria-label="The robot packs a drink and closes the paper bag."
             ></video>
             <div class="film-bar">
@@ -294,7 +290,7 @@
         </div>
       </section>
       <div class="wide feature-rule"></div>
-      <div class="wide key-story">
+      <div class="wide key-story with-robot-data">
         <a href="#method" class="explore-cap"
           ><span class="cap-stack" aria-hidden="true">
             <img src="assets/egostand/spray-bottle-1.jpg" alt="" /><img
@@ -310,9 +306,13 @@
           ><strong>13.17% <i>→</i> 55.34%</strong><small>Paired hand selection on EgoDex</small
           ><svg><use href="#arrow" /></svg
         ></a>
-        <a href="#results"
-          ><strong>66.7% <i>success</i></strong
-          ><small>Six real-world tasks after RL</small><svg><use href="#arrow" /></svg
+        <a href="#results" class="sft-result" aria-label="Real robot mean success. Paidex with 10 demonstrations and supervised fine-tuning averaged 28.3%. With 50 demonstrations, additional rollouts, expert corrections and reinforcement learning, it averaged 66.7%."
+          ><strong>28.3% <i>→</i> 66.7%</strong>
+          <small>10 demos (SFT) vs. 50 demos (SFT + RL)</small><svg><use href="#arrow" /></svg
+        ></a>
+        <a href="#results" class="dex-result"
+          ><strong>70.67%</strong>
+          <small>DexJoCo-X success · 7 hands</small><svg><use href="#arrow" /></svg
         ></a>
       </div>
       <div class="wide publication">
@@ -366,12 +366,13 @@
             <details class="explain media-info">
               <summary>How the recordings are presented <span>+</span></summary>
               <p>
-                The ten gallery recordings show physical trials. The two milk tea clips
-                open at different points in the same trial. We stabilize handheld footage,
-                balance exposure, clean the background and enhance fine detail. Six source videos
-                were recorded at 1080p and four at 720p. Full recordings play at 1080p.
-                The homepage combines edited excerpts from different recording sessions. We use
-                super-resolution to enhance detail at 1440p. Each step shows its playback speed.
+                The ten full recordings show physical trials. The two milk tea clips open at
+                different points in one trial. Six recordings were captured at 1080p and four
+                at 720p. We stabilized the handheld footage, balanced exposure and cleaned up
+                the background. We used SeedVR2 and Real-ESRGAN to enhance the footage for 4K
+                playback. Fine textures may differ from the original recordings.
+                The homepage combines edited excerpts from different sessions. Each step
+                shows its playback speed.
                 Rings mark the objects involved. Where available, Full trial opens the corresponding
                 moment in the continuous recording. Select From start for the original timing.
                 The project film includes music and sound effects added in post-production.
@@ -1312,10 +1313,11 @@
               <span>pp = percentage points</span><span>pts = composite score points</span>
             </div>
             <p class="real-finding">
-              <strong>How many demonstrations does a task need?</strong> With ten per task, Paidex
-              averages 28.3% success on the six real-world tasks. With fifty, it reaches 53.3%.
-              Reinforcement learning then improves all six tasks, with the largest gains in trash
-              bag lifting and milk tea packing at 20 percentage points each.
+              <strong>What changed on the robot?</strong> With 10 demonstrations per task, Paidex
+              outperformed π₀.₅ trained on 50 in all six tasks. The second Paidex policy started
+              with 50 demonstrations per task and then used autonomous rollouts, expert corrections
+              and Yuheng-guided reinforcement learning. The two settings differ in both the amount
+              of training data and the training method.
             </p>
             <div id="checkpoints" class="resources">
               <div class="release-heading">

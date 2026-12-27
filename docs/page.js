@@ -478,14 +478,14 @@ function recordingPanel(f, v) {
   const info = document.createElement("div");
   info.className = "record-info";
   info.innerHTML =
-    "<span>Full recording</span>" + f.duration + " · HD";
+    "<span>Full recording</span>" + f.duration + " · 4K";
   const caption = $("p", viewFooter);
   caption.replaceWith(info);
   info.after(replay, detail);
 }
 
 // Each clip keeps its own shot boundaries. Full trials also carry the source clock.
-const filmAsset = path => path + "?v=hero11-v8";
+const filmAsset = path => path + "?v=uhd-6fccbbad8fa4";
 const tuple = (f, i) =>
   '<button aria-label="Show ' +
   f.name +

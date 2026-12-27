@@ -1,6 +1,6 @@
 const trialMoments = {
   "pack": {
-    "src": "assets/moments/milk-tea-1440p.mp4",
+    "src": "assets/moments/milk-tea-2160p.mp4",
     "offset": 27,
     "length": 14.933333333333334,
     "frames": 448,
@@ -36,12 +36,12 @@ const trialMoments = {
         "Close bag"
       ]
     ],
-    "cover": "assets/moments/milk-tea-1440p.jpg",
+    "cover": "assets/moments/milk-tea-2160p.jpg",
     "thumb": "assets/moments/milk-tea-thumb.jpg"
   },
   "shirt-hanger": {
-    "src": "assets/moments/shirt-hanger-1440p.mp4",
-    "cover": "assets/moments/shirt-hanger-1440p.jpg",
+    "src": "assets/moments/shirt-hanger-2160p.mp4",
+    "cover": "assets/moments/shirt-hanger-2160p.jpg",
     "frames": 205,
     "length": 6.833333333333333,
     "clipOnly": true,
@@ -64,8 +64,8 @@ const trialMoments = {
     ]
   },
   "peel-transfer": {
-    "src": "assets/moments/peel-transfer-1440p.mp4",
-    "cover": "assets/moments/peel-transfer-1440p.jpg",
+    "src": "assets/moments/peel-transfer-2160p.mp4",
+    "cover": "assets/moments/peel-transfer-2160p.jpg",
     "frames": 365,
     "length": 12.166666666666666,
     "clipOnly": true,
@@ -96,7 +96,7 @@ const trialMoments = {
     ]
   },
   "cap": {
-    "src": "assets/moments/pen-capping-1440p.mp4",
+    "src": "assets/moments/pen-capping-2160p.mp4",
     "offset": 26.7,
     "length": 13.3,
     "frames": 399,
@@ -126,12 +126,12 @@ const trialMoments = {
         "Fit cap"
       ]
     ],
-    "cover": "assets/moments/pen-capping-1440p.jpg",
+    "cover": "assets/moments/pen-capping-2160p.jpg",
     "thumb": "assets/moments/pen-capping-thumb.jpg"
   },
   "shirt-fold-alt": {
-    "src": "assets/moments/shirt-fold-alt-1440p.mp4",
-    "cover": "assets/moments/shirt-fold-alt-1440p.jpg",
+    "src": "assets/moments/shirt-fold-alt-2160p.mp4",
+    "cover": "assets/moments/shirt-fold-alt-2160p.jpg",
     "frames": 454,
     "length": 15.133333333333333,
     "clipOnly": true,
@@ -162,8 +162,8 @@ const trialMoments = {
     ]
   },
   "screwdriver": {
-    "src": "assets/moments/screwdriver-1440p.mp4",
-    "cover": "assets/moments/screwdriver-1440p.jpg",
+    "src": "assets/moments/screwdriver-2160p.mp4",
+    "cover": "assets/moments/screwdriver-2160p.jpg",
     "thumb": "assets/moments/screwdriver-thumb.jpg",
     "clipOnly": true,
     "name": "Screwdriver alignment",
@@ -190,8 +190,8 @@ const trialMoments = {
     ]
   },
   "bag-to-basket": {
-    "src": "assets/moments/bag-to-basket-1440p.mp4",
-    "cover": "assets/moments/bag-to-basket-1440p.jpg",
+    "src": "assets/moments/bag-to-basket-2160p.mp4",
+    "cover": "assets/moments/bag-to-basket-2160p.jpg",
     "frames": 398,
     "length": 13.266666666666667,
     "clipOnly": true,
@@ -222,7 +222,7 @@ const trialMoments = {
     ]
   },
   "uncap": {
-    "src": "assets/moments/test-tube-1440p.mp4",
+    "src": "assets/moments/test-tube-2160p.mp4",
     "offset": 30.7,
     "length": 9.933333333333334,
     "frames": 298,
@@ -246,11 +246,11 @@ const trialMoments = {
         "Remove cap"
       ]
     ],
-    "cover": "assets/moments/test-tube-1440p.jpg",
+    "cover": "assets/moments/test-tube-2160p.jpg",
     "thumb": "assets/moments/test-tube-thumb.jpg"
   },
   "hang": {
-    "src": "assets/moments/mug-hanging-1440p.mp4",
+    "src": "assets/moments/mug-hanging-2160p.mp4",
     "offset": 23.6,
     "length": 9.1,
     "frames": 273,
@@ -274,11 +274,11 @@ const trialMoments = {
         "Release mug"
       ]
     ],
-    "cover": "assets/moments/mug-hanging-1440p.jpg",
+    "cover": "assets/moments/mug-hanging-2160p.jpg",
     "thumb": "assets/moments/mug-hanging-thumb.jpg"
   },
   "plug": {
-    "src": "assets/moments/connector-1440p.mp4",
+    "src": "assets/moments/connector-2160p.mp4",
     "offset": 29.9,
     "length": 7.7,
     "frames": 231,
@@ -308,11 +308,11 @@ const trialMoments = {
         "Release"
       ]
     ],
-    "cover": "assets/moments/connector-1440p.jpg",
+    "cover": "assets/moments/connector-2160p.jpg",
     "thumb": "assets/moments/connector-thumb.jpg"
   },
   "lift": {
-    "src": "assets/moments/bag-lift-1440p.mp4",
+    "src": "assets/moments/bag-lift-2160p.mp4",
     "offset": 42.1,
     "length": 9.533333333333333,
     "frames": 286,
@@ -336,7 +336,7 @@ const trialMoments = {
         "Lift bag"
       ]
     ],
-    "cover": "assets/moments/bag-lift-1440p.jpg",
+    "cover": "assets/moments/bag-lift-2160p.jpg",
     "thumb": "assets/moments/bag-lift-thumb.jpg"
   }
 };

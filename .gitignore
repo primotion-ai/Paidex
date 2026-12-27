@@ -18,7 +18,7 @@ __pycache__/
 *.sqlite*
 *.pkl
 *.mp4
-!docs/assets/moments/*-1440p.mp4
+!docs/assets/moments/*-2160p.mp4
 *.parquet
 *.jsonl
 *.npy

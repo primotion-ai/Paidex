@@ -7,7 +7,7 @@
     { at: 8,  title: "Pretraining", action: "Explore data", section: "data" },
     { at: 12, title: "Dense interaction captions", action: "View captions", section: "method" },
     { at: 22, title: "Instruction following", action: "Compare hands", section: "paired-test" },
-    { at: 30, title: "Ten demonstrations per task", action: "See results", suite: "real", breakdown: true },
+    { at: 30, title: "10 demos vs. 50 demos + RL", action: "Compare results", suite: "real" },
     { at: 43, title: "HandsOn", action: "See results", suite: "hands" },
     { at: 48, title: "Bench2Dex", action: "See results", suite: "bench" },
     { at: 52, title: "DexJoCo-X", action: "Results by hand", suite: "dex", breakdown: true },
@@ -16,7 +16,13 @@
   ];
   const byId = id => document.getElementById(id);
   const panel = byId("project-film");
-  const homeHeader = document.querySelector("header");
+  const main = byId("main");
+  const header = document.querySelector("header");
+  const theme = document.querySelector('meta[name="theme-color"]');
+  function updateHeader(overFilm) {
+    header.classList.toggle("over-film", overFilm);
+    theme.content = overFilm ? "#141311" : "#fcfaf6";
+  }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const report = byId("report-film");
   const select = byId("movie-story");
@@ -93,7 +99,7 @@
   });
   let entering = false;
   async function enterProject() {
-    if (entering || panel.hidden || panel.getBoundingClientRect().bottom <= 1) return;
+    if (entering || panel.hidden || (!document.fullscreenElement && panel.getBoundingClientRect().bottom <= header.offsetHeight + 1)) return;
     entering = true;
     wantsPlay = false;
     report.pause();
@@ -102,8 +108,8 @@
       await document.exitFullscreen().catch(() => {});
     }
     if (report.webkitDisplayingFullscreen) report.webkitExitFullscreen?.();
-    homeHeader.focus({ preventScroll: true });
-    scrollToPosition(panel.getBoundingClientRect().bottom + window.scrollY);
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "instant" : "smooth" });
     // Ignore the remainder of the same trackpad gesture during the handoff.
     window.setTimeout(() => { entering = false; }, 850);
   }
@@ -128,6 +134,13 @@
   }
 
   byId("enter-project").onclick = enterProject;
+  // A chapter link leaves the film immediately, even while the page is scrolling.
+  header.addEventListener("click", event => {
+    if (event.target.closest('a[href^="#"]')) {
+      wantsPlay = false;
+      report.pause();
+    }
+  });
   panel.addEventListener("wheel", event => {
     if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) return;
     event.preventDefault();
@@ -146,7 +159,7 @@
   }, { passive: true });
   document.addEventListener("keydown", event => {
     if (panel.hidden || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-        document.querySelector("dialog[open]") || event.target.matches("select,input,textarea") ||
+        document.querySelector("dialog[open]") || event.target.matches("select,input,textarea") || event.target.closest("header") ||
         panel.getBoundingClientRect().bottom < innerHeight * .5) return;
     if (event.key === "PageDown" || event.key === "ArrowDown") {
       event.preventDefault();
@@ -218,7 +231,8 @@
     wantsPlay = false;
     report.pause();
     if (document.fullscreenElement === panel) await document.exitFullscreen();
-    const card = suite && document.querySelector('#scoreboard [data-suite="' + suite + '"]');
+    const card = suite === "real" ? document.querySelector("#scoreboard .budget-study")
+      : suite && document.querySelector('#scoreboard [data-suite="' + suite + '"]');
     if (card) {
       card.click();
       if (breakdown) document.querySelector('#result-inspector [data-choice="1"]')?.click();
@@ -232,6 +246,7 @@
   report.onended = enterProject;
   new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= 0.6;
+    updateHeader(inView && !panel.hidden);
     syncPlayback();
   }, { threshold: 0.6 }).observe(panel);
   document.addEventListener("visibilitychange", syncPlayback);
@@ -242,6 +257,7 @@
   const filmLink = query.get("film") === "1";
   const home = !["film", "clip", "segment"].some(key => query.has(key));
   panel.hidden = !((filmLink || home) && (!location.hash || location.hash === "#project-film"));
+  updateHeader(!panel.hidden);
   if (!panel.hidden) {
     launch(filmLink ? chapters.find(c => c.at === Number(query.get("t"))) : chapters[0]);
     // A reload starts with the film. Back/Forward and shared section links keep their position.
