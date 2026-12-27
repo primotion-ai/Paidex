@@ -297,15 +297,13 @@ executionNotes.seal = {
 function time(t) {
   return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 }
-const featuredTrials = ["pack","cap","plug","lift","hang","uncap"].map(key => footage.find(f=>f.key===key));
-// The extra highlight has no continuous trial or benchmark entry.
-const featured = [...featuredTrials];
-featured.splice(2, 0, {
-  key: "peel",
-  name: "Cucumber peeling",
-  description: "One hand holds the cucumber steady while the other makes three passes with a peeler.",
-  poster: trialMoments.peel.cover
-});
+// The order of the highlights also sets the order of the full trials they link to.
+const featured = Object.entries(trialMoments).map(([key, clip]) =>
+  clip.clipOnly
+    ? {key, name: clip.name, description: clip.description, poster: clip.cover}
+    : footage.find(f => f.key === key)
+);
+const featuredTrials = featured.filter(f => !trialMoments[f.key].clipOnly);
 function preview(f) {
   const moment = trialMoments[f.key];
   if (moment) return {src:moment.src, start:0, duration:moment.length, offset:moment.offset};
@@ -486,6 +484,8 @@ function recordingPanel(f, v) {
   info.after(replay, detail);
 }
 
+// Each clip keeps its own shot boundaries. Full trials also carry the source clock.
+const filmAsset = path => path + "?v=hero11-v8";
 const tuple = (f, i) =>
   '<button aria-label="Show ' +
   f.name +
@@ -494,9 +494,41 @@ const tuple = (f, i) =>
   '" aria-pressed="' +
   (i === 0) +
   '"><img src="' +
-  f.poster +
+  filmAsset(trialMoments[f.key].thumb || f.poster) +
   '" alt="" width="140" height="78"></button>';
 $("#strips").innerHTML = featured.map(tuple).join("");
+const shotLabel = $("#shot-label");
+let shots = [];
+function setShots(clip) {
+  shots = clip.chapters || clip.cuts.map(([start, , , name]) => [start, name]);
+  const marks = shots.slice(1).map(([start]) => {
+    const pos = (start * 100 / clip.length).toFixed(4) + "%";
+    const left = "calc(" + pos + " - 2px)", right = "calc(" + pos + " + 2px)";
+    return "transparent " + left + ", #2c2927 " + left + " " + right + ", transparent " + right;
+  });
+  seek.style.setProperty("--marks", marks.length ? "linear-gradient(90deg," + marks.join(",") + ")" : "none");
+  shotLabel.hidden = true;
+}
+const shotIndex = seconds => Math.max(0, shots.findLastIndex(([start]) => start <= seconds + 0.0001));
+seek.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse") return;
+  const rect = seek.getBoundingClientRect();
+  const x = Math.min(rect.width, Math.max(0, event.clientX - rect.left));
+  const i = shotIndex(x / rect.width * trialMoments[featured[current].key].length);
+  shotLabel.textContent = String(i + 1).padStart(2, "0") + "  " + shots[i][1];
+  shotLabel.hidden = false;
+  const margin = shotLabel.offsetWidth / 2;
+  shotLabel.style.left = Math.min(rect.width - margin, Math.max(margin, x)) + "px";
+});
+seek.addEventListener("pointerleave", () => { shotLabel.hidden = true; });
+seek.addEventListener("keydown", event => {
+  if (!["PageUp", "PageDown"].includes(event.key) || !movie.duration) return;
+  event.preventDefault();
+  const i = shotIndex(movie.currentTime);
+  const next = event.key === "PageDown" ? Math.min(i + 1, shots.length - 1) : Math.max(0, i - 1);
+  movie.currentTime = shots[next][0] + 0.002;
+  sync();
+});
 function playbackUI() {
   const playing = !movie.paused;
   toggle.innerHTML = icon(playing ? "pause" : "play");
@@ -510,7 +542,7 @@ function sync() {
   if (!duration || !Number.isFinite(duration)) return;
   seek.value = elapsed / duration;
   seek.style.setProperty("--pos", seek.value * 100 + "%");
-  seek.setAttribute("aria-valuetext", time(elapsed) + " of " + time(Math.round(duration)));
+  seek.setAttribute("aria-valuetext", shots[shotIndex(elapsed)][1] + ", " + time(elapsed) + " of " + time(Math.round(duration)));
   const quality=movie.videoHeight ? " · "+movie.videoHeight+"p" : "";
   $("#main-clock").textContent = time(elapsed) + " / " + time(Math.round(duration))+quality;
   if (
@@ -529,13 +561,14 @@ function chooseMovie(i) {
   $("#source-trial").hidden = !!trialMoments[f.key].clipOnly;
   $("#source-trial").title = "Watch the continuous recording at this moment";
   movie.pause();
-  movie.poster = trialMoments[f.key].cover || f.poster;
+  setShots(trialMoments[f.key]);
+  movie.poster = filmAsset(trialMoments[f.key].cover || f.poster);
   const slice = preview(f);
-  movie.src = slice.src;
+  movie.src = filmAsset(slice.src);
   if (slice.start) movie.currentTime = slice.start;
   movie.setAttribute("aria-label", f.description);
   $("#main-name").textContent = f.name;
-  $("#main-count").textContent = "0" + (current + 1) + " / " + String(featured.length).padStart(2, "0");
+  $("#main-count").textContent = String(current + 1).padStart(2, "0") + " / " + String(featured.length).padStart(2, "0");
   $("#main-clock").textContent =
     "00:00 / " + time(Math.round(slice.duration));
   seek.value = 0;
@@ -549,11 +582,15 @@ const pauseHero = () => {
   else tryPlay(movie);
 };
 movie.muted = true;
-chooseMovie(0);
+const requestedClip = new URLSearchParams(location.search).get("clip");
+chooseMovie(Math.max(0, featured.findIndex(clip => clip.key === requestedClip)));
 movie.addEventListener("ended", () => {
   if (!manualPause && visible && !viewer.open) chooseMovie(current + 1);
 });
-movie.addEventListener("play", playbackUI);
+movie.addEventListener("play", () => {
+  if (manualPause) movie.pause();
+  playbackUI();
+});
 movie.addEventListener("pause", playbackUI);
 movie.addEventListener("timeupdate", sync);
 movie.addEventListener("loadedmetadata", () => {
@@ -572,9 +609,21 @@ seek.oninput = () => {
   }
   sync();
 };
-$("#prev").onclick = () => chooseMovie(current - 1);
-$("#next").onclick = () => chooseMovie(current + 1);
-$$("#strips button").forEach((btn) => (btn.onclick = () => chooseMovie(+btn.dataset.index)));
+function selectHighlight(index) {
+  chooseMovie(index);
+  // Only realign on explicit selection, never as the playlist advances.
+  const frame = movie.parentElement;
+  const rect = frame.getBoundingClientRect();
+  const top = $("header").getBoundingClientRect().bottom;
+  if (rect.top < top && rect.height + top + 24 < window.innerHeight)
+    frame.scrollIntoView({block: "start", behavior: motion.matches ? "instant" : "smooth"});
+}
+$("#prev").onclick = () => selectHighlight(current - 1);
+$("#next").onclick = () => selectHighlight(current + 1);
+$$("#strips button").forEach(btn => {
+  btn.title = featured[+btn.dataset.index].name;
+  btn.onclick = () => selectHighlight(+btn.dataset.index);
+});
 const playIfVisible = () => {
   if (!visible || document.hidden || document.querySelector("dialog[open]") || manualPause) movie.pause();
   else if (movie.ended) chooseMovie(current + 1);
@@ -733,8 +782,8 @@ function stepModal(dir) {
 function sourceTrial(){
   if (trialMoments[featured[current].key].clipOnly) return;
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  const f = featured[current], cut = trialMoments[f.key].cuts.findLast(row=>row[0]<=movie.currentTime);
-  const sourceTime = cut[1]+(movie.currentTime-cut[0])*cut[2];
+  const f = featured[current], cut = trialMoments[f.key].cuts[shotIndex(movie.currentTime)];
+  const sourceTime = cut[1] + Math.max(0, movie.currentTime - cut[0]) * cut[2];
   showFilm(footage.indexOf(f),true,Math.min(recordedTrials[f.key].duration-.05,sourceTime));
 }
 $("#source-trial").onclick = sourceTrial;
@@ -745,7 +794,7 @@ function expandFallback() {
   viewVideo = document.createElement("video");
   viewVideo.controls = viewVideo.playsInline = viewVideo.muted = true;
   viewVideo.dataset.highlight = f.key;
-  viewVideo.src = trialMoments[f.key].src;
+  viewVideo.src = filmAsset(trialMoments[f.key].src);
   viewVideo.currentTime = movie.currentTime;
   viewVideo.setAttribute("aria-label", f.description);
   viewBody.append(viewVideo);

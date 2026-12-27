@@ -36,9 +36,9 @@
     <link rel="stylesheet" href="resources.css" />
     <script defer src="order.js"></script>
     <script defer src="assets/recordings.js"></script>
-    <script defer src="assets/moments.js?v=1440p-7"></script>
+    <script defer src="assets/moments.js?v=hero11-v8"></script>
     <script defer src="closeup.js"></script>
-    <script defer src="page.js?v=pdf-1a3a69e56b8e"></script>
+    <script defer src="page.js?v=hero11-v8"></script>
     <link rel="stylesheet" href="evidence.css"/>
     <script defer src="assets/scaling.js"></script>
     <script defer src="evidence.js?v=pdf-1a3a69e56b8e"></script>
@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="viewpoint.css" />
     <script defer src="assets/observation/motion.js"></script>
     <script defer src="viewpoint.js"></script>
-    <link rel="stylesheet" href="films.css?v=7" />
+    <link rel="stylesheet" href="films.css?v=hero11-v8" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
@@ -168,18 +168,17 @@
               poster="assets/moments/milk-tea-1440p.jpg"
               aria-label="The robot packs a drink and closes the paper bag."
             ></video>
-            <div class="real"><span></span>Real robot</div>
-            <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 35 seconds" aria-haspopup="dialog">
-              <svg aria-hidden="true"><use href="#play" /></svg>Watch film <span>1:35</span>
-            </button>
             <div class="film-bar">
               <button id="main-toggle" class="circle" aria-label="Play demonstration">
                 <svg><use href="#play" /></svg>
               </button>
               <div>
                 <strong id="main-name">Milk tea packing</strong
-                ><span id="main-clock">00:00 / 00:21</span>
+                ><span id="main-clock">00:00 / 00:15</span>
               </div>
+              <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 35 seconds" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#play" /></svg><span>Watch </span>Film<small>1:35</small>
+              </button>
               <button type="button" id="source-trial">Full trial ↗</button>
               <button id="open-main" class="icon" aria-label="Expand demonstration">
                 <svg><use href="#expand" /></svg>
@@ -191,19 +190,24 @@
                 max="1"
                 value="0"
                 id="seek"
+                aria-keyshortcuts="PageUp PageDown"
                 aria-label="Seek in demonstration"
                 aria-valuetext="00:00"
               />
+              <output id="shot-label" hidden aria-hidden="true"></output>
             </div>
           </div>
           <figcaption class="feature-cap">
-            <span id="main-count">01 / 07</span>
+            <span id="main-count">01 / 11</span>
             <div id="strips"></div>
-            <button id="prev" class="icon" aria-label="Previous demonstration">
-              <svg class="back"><use href="#arrow" /></svg></button
-            ><button id="next" class="icon" aria-label="Next demonstration">
-              <svg><use href="#arrow" /></svg>
-            </button>
+            <div class="feature-nav">
+              <button id="prev" class="icon" aria-label="Previous demonstration">
+                <svg class="back"><use href="#arrow" /></svg>
+              </button>
+              <button id="next" class="icon" aria-label="Next demonstration">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
           </figcaption>
         </figure>
       </section>
@@ -280,8 +284,9 @@
                 open at different points in the same trial. We stabilize handheld footage,
                 balance exposure, clean the background and enhance fine detail. Six source videos
                 were recorded at 1080p and four at 720p. Full recordings play at 1080p.
-                The seven homepage highlights use super-resolution to enhance detail at 1440p. The edits skip pauses and label each step’s playback speed.
-                The pointers highlight objects. Where available, Full trial opens the corresponding
+                The homepage combines edited excerpts from different recording sessions. We use
+                super-resolution to enhance detail at 1440p. Each step shows its playback speed.
+                Rings mark the objects involved. Where available, Full trial opens the corresponding
                 moment in the continuous recording. Select From start for the original timing.
               </p>
             </details>
