@@ -911,6 +911,7 @@ const sections = $$("main section[id]"),
   contents = $$("aside a:not(.backtop)");
 let pending = false;
 function drawNav() {
+  const opening = $("#project-film").offsetHeight;
   const max = document.documentElement.scrollHeight - innerHeight;
   const id =
     (scrollY >= max - 4
@@ -926,7 +927,7 @@ function drawNav() {
     if (a.hash === "#" + id) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");
   });
-  $("#read-progress").style.width = 100 * Math.max(0, Math.min(1, scrollY / max)) + "%";
+  $("#read-progress").style.width = 100 * Math.max(0, Math.min(1, (scrollY - opening) / Math.max(1, max - opening))) + "%";
   pending = false;
 }
 function requestNav() {

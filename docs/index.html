@@ -19,7 +19,7 @@
       property="og:image"
       content="https://primotion-ai.github.io/Paidex/assets/recordings/pack.jpg"
     />
-    <script defer fetchpriority="high" src="film.js?v=a5ad85a71f3c"></script>
+    <script defer fetchpriority="high" src="film.js?v=fa0afb98970f"></script>
     <link rel="icon" href="assets/figures/mark.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -39,7 +39,7 @@
     <script defer src="assets/recordings.js"></script>
     <script defer src="assets/moments.js?v=hero11-v8"></script>
     <script defer src="closeup.js"></script>
-    <script defer src="page.js?v=hero11-v8"></script>
+    <script defer src="page.js?v=7af76b8b97fe"></script>
     <link rel="stylesheet" href="evidence.css"/>
     <script defer src="assets/scaling.js"></script>
     <script defer src="evidence.js?v=pdf-1a3a69e56b8e"></script>
@@ -48,7 +48,7 @@
     <link rel="stylesheet" href="yuheng.css"/>
     <script defer src="yuheng.js"></script>
     <link rel="stylesheet" href="trials.css" />
-    <link rel="stylesheet" href="film.css" />
+    <link rel="stylesheet" href="film.css?v=acbeb52cafc5" />
     <script defer src="trials.js"></script>
     <script defer src="results.js?v=pdf-1a3a69e56b8e"></script>
     <link rel="stylesheet" href="packing.css" />
@@ -101,7 +101,62 @@
       <symbol id="burger" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
     </svg>
     <a href="#main" class="skip">Skip to research</a>
-    <header>
+    <section id="project-film" aria-label="Paidex project film">
+      <div class="film-mast" aria-hidden="true">
+        <img src="assets/figures/primotion.svg" alt="" />
+        <span>Paidex <i></i> Project film</span>
+      </div>
+      <video id="report-film" aria-label="Paidex project film" playsinline preload="none"
+        poster="assets/paidex-film.jpg" width="2560" height="1440">
+        <track kind="subtitles" label="English" srclang="en" src="assets/paidex-en.vtt?v=8b48283a4b0f" />
+        <track kind="subtitles" label="简体中文" srclang="zh" src="assets/paidex-zh.vtt?v=8b48283a4b0f" />
+      </video>
+      <div class="film-bar">
+        <button type="button" id="film-toggle" class="circle" aria-label="Play project film">
+          <svg aria-hidden="true"><use href="#play" /></svg>
+        </button>
+        <div class="film-story">
+          <div class="film-chapter">
+            <strong id="chapter-name">Project film</strong>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </div>
+          <span id="film-clock">00:00 / 01:30</span>
+          <select id="movie-story" aria-label="Select film chapter"></select>
+        </div>
+        <button type="button" id="movie-visit">Browse demos ↗</button>
+        <button type="button" id="film-sound" aria-label="Mute film">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+          </svg>
+          <span>Unmute</span>
+        </button>
+        <label class="film-cc" title="Subtitles">
+          <b aria-hidden="true">CC</b>
+          <select id="film-subtitles" aria-label="Subtitles">
+            <option value="">Off</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <a id="save-film" href="assets/paidex.mp4?v=8b48283a4b0f" aria-label="Download project film in 1440p"
+          title="Download 1440p" download="Paidex-Project-Film-1440p.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+        <button type="button" id="expand-film" aria-label="Expand project film" title="Full screen">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <input type="range" min="0" max="90" value="0" step="0.1" id="film-seek"
+          aria-label="Seek in project film" aria-keyshortcuts="PageUp PageDown" />
+        <output id="film-tip" hidden aria-hidden="true"></output>
+      </div>
+      <button id="enter-project" type="button" aria-controls="main">
+        Explore Paidex
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
+      </button>
+    </section>
+    <header tabindex="-1">
       <div class="wide bar">
         <a href="#top" class="brand" aria-label="Primotion, return to top"
           ><img src="assets/figures/primotion.svg" alt="Primotion"
@@ -154,10 +209,13 @@
               rel="noopener"
               ><img src="assets/figures/model.svg" alt="" />Models</a
             >
+            <button id="replay-film" class="button" type="button" aria-controls="project-film" title="Play the 90-second project film from the beginning">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M10 8.2v7.6l6.1-3.8z" fill="currentColor" stroke="none" /></svg>Video
+            </button>
           </div>
         </div>
         <figure class="feature">
-          <div class="cinema">
+          <div class="cinema" id="demo-player">
             <video
               id="main-film"
               muted
@@ -176,7 +234,7 @@
                 <strong id="main-name">Milk tea packing</strong
                 ><span id="main-clock">00:00 / 00:15</span>
               </div>
-              <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 30 seconds" aria-haspopup="dialog">
+              <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 30 seconds" aria-controls="project-film">
                 <svg aria-hidden="true"><use href="#play" /></svg><span>Watch </span>Film<small>1:30</small>
               </button>
               <button type="button" id="source-trial">Full trial ↗</button>
@@ -1489,28 +1547,6 @@
         </button>
       </div>
       <div id="result-inspector"></div>
-    </dialog>
-    <dialog id="project-film" aria-labelledby="movie-name">
-      <div class="overview-heading">
-        <span class="micro">Paidex</span>
-        <h2 id="movie-name">Project film</h2>
-        <a id="save-film" href="assets/paidex.mp4?v=8b48283a4b0f" aria-label="Download project film in 1440p" download="Paidex-Project-Film-1440p.mp4">
-          <span>Download 1440p</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
-        </a>
-        <button class="icon" id="exit-film" aria-label="Close project film" autofocus>
-          <svg><use href="#close" /></svg>
-        </button>
-      </div>
-      <video id="report-film" aria-label="Paidex project film with dense captions, simulation results and real robot demonstrations" playsinline controls preload="none" width="2560" height="1440">
-        <track kind="subtitles" label="English" srclang="en" src="assets/paidex-en.vtt?v=8b48283a4b0f" />
-        <track kind="subtitles" label="简体中文" srclang="zh" src="assets/paidex-zh.vtt?v=8b48283a4b0f" />
-      </video>
-      <div class="overview-controls">
-        <label for="movie-story">Chapter</label>
-        <select id="movie-story" aria-label="Select film chapter"></select>
-        <button id="movie-visit" class="under" type="button">Browse demos ↗</button>
-      </div>
     </dialog>
     <dialog id="trials" aria-labelledby="trials-heading">
       <div class="duet-head">
