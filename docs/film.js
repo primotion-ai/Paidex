@@ -20,7 +20,12 @@
   const visit = document.getElementById("movie-visit");
   const open = document.getElementById("open-overview");
   const source = document.getElementById("save-film").href;
-  chapters.forEach(({ at, title }) => select.add(new Option(time(at) + "   " + title, String(at))));
+  // Keep playback independent of the data visualizations and the demo carousel.
+  const pad = n => String(n).padStart(2, "0");
+  chapters.forEach(({ at, title }) => {
+    const stamp = pad(Math.floor(at / 60)) + ":" + pad(at % 60);
+    select.add(new Option(stamp + "   " + title, String(at)));
+  });
 
   function update(chapter) {
     select.value = String(chapter.at);
@@ -33,21 +38,21 @@
   }
   function launch(autoplay = false, chapter = chapters[0]) {
     if (panel.open) return;
-    movie.pause();
-    dropPreview();
+    document.getElementById("main-film").pause();
+    window.dropPreview?.();
     panel.showModal();
     // Only a direct link starts automatically. Keep that playback silent until unmuted.
     report.muted = autoplay;
     report.src = source;
     if (chapter.at) report.currentTime = chapter.at;
     update(chapter);
-    tryPlay(report);
+    report.play().catch(() => {});
   }
   select.onchange = () => {
     const chapter = chapters[select.selectedIndex];
     report.currentTime = chapter.at;
     update(chapter);
-    tryPlay(report);
+    report.play().catch(() => {});
   };
   report.ontimeupdate = readTime;
   report.onseeked = readTime;
@@ -76,6 +81,6 @@
   const query = new URLSearchParams(location.search);
   if (query.get("film") === "1") {
     const chapter = chapters.find(({ at }) => at === Number(query.get("t")));
-    window.addEventListener("load", () => launch(true, chapter), { once: true });
+    launch(true, chapter);
   }
 })();
