@@ -8,9 +8,9 @@ All three benchmarks use the same training and inference commands. Choose a benc
 
 | Benchmark | Checkpoint | `TASK` |
 | --- | --- | --- |
-| HandsOn | [Paidex-HandsOn](https://huggingface.co/lsy2021/Paidex/tree/main/weights/handson) | `handson` |
-| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | `dexjoco-x` |
-| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | `bench2dex` |
+| HandsOn | [Paidex-HandsOn](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/handson) | `handson` |
+| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco-x) | `dexjoco-x` |
+| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/bench2dex) | `bench2dex` |
 
 Download `model.safetensors` from the checkpoint link above and save it in `weights/$TASK/`. Set `TASK` in the example below to match your benchmark.
 

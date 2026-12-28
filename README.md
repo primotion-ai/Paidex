@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://primotion-ai.github.io/Paidex/Paidex.pdf?v=1a3a69e56b8e"><img src="docs/assets/figures/readme-paper.svg" alt="Paper"></a>
+  <a href="https://primotion-ai.github.io/Paidex/Paidex.pdf?v=0d6fe8fb4a20"><img src="docs/assets/figures/readme-paper.svg" alt="Paper"></a>
   <a href="https://primotion-ai.github.io/Paidex/"><img src="docs/assets/figures/readme-project.svg" alt="Project Page"></a>
-  <a href="https://huggingface.co/lsy2021/Paidex"><img src="docs/assets/figures/readme-models.svg" alt="Hugging Face"></a>
+  <a href="https://huggingface.co/primotion-ai/Paidex"><img src="docs/assets/figures/readme-models.svg" alt="Hugging Face"></a>
   <a href="THIRD_PARTY.md"><img src="docs/assets/figures/readme-licenses.svg" alt="Licenses"></a>
-  <a href="https://huggingface.co/lsy2021/Paidex/tree/main/benchmark"><img src="docs/assets/figures/readme-benchmark.svg" alt="Benchmark"></a>
+  <a href="https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark"><img src="docs/assets/figures/readme-benchmark.svg" alt="Benchmark"></a>
 </p>
 
 ---
@@ -26,8 +26,8 @@
 
 - [x] Release the [pre-training code](pretrain/README.md)
 - [x] Release the [post-training code](posttrain/README.md)
-- [x] Release the [model weights](https://huggingface.co/lsy2021/Paidex/tree/main/weights)
-- [x] Release the [Paidex-Instruction Following benchmark](https://huggingface.co/lsy2021/Paidex/tree/main/benchmark) and [evaluation code](evaluation/README.md)
+- [x] Release the [model weights](https://huggingface.co/primotion-ai/Paidex/tree/main/weights)
+- [x] Release the [Paidex-Instruction Following benchmark](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) and [evaluation code](evaluation/README.md)
 - [ ] Release the reinforcement learning (RL) code for real robots
 
 ---
@@ -47,9 +47,9 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 | Benchmark | Checkpoint | Evaluation Guide |
 | :--- | :--- | :--- |
-| HandsOn | [Paidex-HandsOn](https://huggingface.co/lsy2021/Paidex/tree/main/weights/handson) | [HandsOn](posttrain/README.md#handson) |
-| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
-| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
+| HandsOn | [Paidex-HandsOn](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/handson) | [HandsOn](posttrain/README.md#handson) |
+| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
+| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
 ## 📊 Open-Loop Evaluation
 
@@ -57,7 +57,7 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 | Benchmark | Dataset | Evaluation Guide |
 | :--- | :--- | :--- |
-| Paidex-Instruction Following | [Hugging Face](https://huggingface.co/lsy2021/Paidex/tree/main/benchmark) · [Download ZIP](https://huggingface.co/lsy2021/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip) | [Run and score](evaluation/README.md) |
+| Paidex-Instruction Following | [Hugging Face](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip) | [Run and score](evaluation/README.md) |
 
 ## 🚀 Getting Started
 
@@ -84,10 +84,10 @@ python -m pip check
 
 | Model | Checkpoint | Guide |
 | :--- | :--- | :--- |
-| Paidex-2B | [`weights/2b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/2b) | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-4B | [`weights/4b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/4b) | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-9B | [`weights/9b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/9b) | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-RVQ | [`weights/rvq/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/rvq) | [Action tokenizer](pretrain/README.md#rvq) |
+| Paidex-2B | [`weights/2b/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/2b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-4B | [`weights/4b/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/4b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-9B | [`weights/9b/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/9b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-RVQ | [`weights/rvq/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/rvq) | [Action tokenizer](pretrain/README.md#rvq) |
 
 Place each `model.safetensors` in its model directory. Benchmark checkpoints go in `weights/handson/`, `weights/dexjoco-x/`, and `weights/bench2dex/`. Run `python tools/verify_weights.py weights --sha256` to verify the full set.
 
@@ -113,4 +113,4 @@ Set `PAIDEX_NODES`, `PAIDEX_GPUS_PER_NODE`, and `PAIDEX_BATCH_SIZE` to control t
 
 See [Third-party notices](THIRD_PARTY.md) for the licenses that apply to bundled components.
 
-[hf]: https://huggingface.co/lsy2021/Paidex
+[hf]: https://huggingface.co/primotion-ai/Paidex

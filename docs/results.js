@@ -545,7 +545,7 @@
         <p class="table-desc">${active.text}</p>
       </div>
       <div class="results-actions">
-        ${(active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=1a3a69e56b8e#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
+        ${(active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=0d6fe8fb4a20#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
         <button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>
       </div>`;
