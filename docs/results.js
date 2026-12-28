@@ -188,6 +188,53 @@
         highlight: [3],
       },
     },
+    dexjoco2: {
+      name: "DexJoCo2",
+      scope: "Full · Sync · Vision",
+      metric: "Overall success",
+      unit: "%",
+      sample: "1,229 / 2,700",
+      table: "full",
+      source: "https://github.com/brave-eai/dexjoco/blob/main/dexjoco2/docs/leaderboard.md",
+      guide: "https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#dexjoco2",
+      label: "By condition",
+      intro: "Paidex succeeded in 1,229 of 2,700 episodes across 18 tasks. Success fell from 51.63% on Standard to 39.41% on Randomized, a difference of 12.22 percentage points.",
+      columns: ["Condition", "Successes", "Episodes", "Success (%)"],
+      rows: [
+        ["Overall", "1229", "2700", "45.52"],
+        ["Standard", "697", "1350", "51.63"],
+        ["Randomized", "532", "1350", "39.41"],
+      ],
+      text: "We evaluated one 60k checkpoint on the public Full protocol with synchronous vision input. The standard deviation across three seeds was 0.39 percentage points.",
+      extra: {
+        label: "By task",
+        table: "tasks",
+        intro: "Each task has 75 paired trials. Standard and Randomized share the physical setup and vary the visual appearance and instruction wording.",
+        columns: ["Task", "Standard", "Randomized", "Overall"],
+        rows: [
+          ["All tasks", "51.63", "39.41", "45.52"],
+          ["Assembly", "5.33", "2.67", "4.00"],
+          ["Cabinet retrieval", "36.00", "18.67", "27.33"],
+          ["Card swiping", "58.67", "36.00", "47.33"],
+          ["Childproof bottle", "5.33", "21.33", "13.33"],
+          ["Click mouse", "66.67", "42.67", "54.67"],
+          ["Fold glasses", "56.00", "34.67", "45.33"],
+          ["Hammer nail", "85.33", "80.00", "82.67"],
+          ["Hanoi", "68.00", "57.33", "62.67"],
+          ["Insert USB", "24.00", "6.67", "15.33"],
+          ["Microwave cook", "73.33", "57.33", "65.33"],
+          ["Photograph", "44.00", "16.00", "30.00"],
+          ["Pick bucket", "92.00", "72.00", "82.00"],
+          ["Pipette transfer", "29.33", "30.67", "30.00"],
+          ["Power screwdriving", "40.00", "21.33", "30.67"],
+          ["Safe unlocking", "90.67", "76.00", "83.33"],
+          ["Unlock phone", "30.67", "4.00", "17.33"],
+          ["Water plant", "76.00", "84.00", "80.00"],
+          ["Weigh boxes", "48.00", "48.00", "48.00"],
+        ],
+        text: "Success rates (%) for the Paidex 60k checkpoint. Each task contributes 150 episodes.",
+      },
+    },
   };
 
   // Compare the two reported settings without attributing the difference to demonstration count.
@@ -227,6 +274,7 @@
     const m = metrics[key],
       real = key === "real";
     const score = real ? m.rows.at(-1)[3] : m.rows[0].at(-1);
+    if (m.sample) return { score };
     const base = real ? m.rows.at(-1)[1] : m.rows[1].at(-1);
     const gain = "+" + (score - base).toFixed(score.split(".")[1].length);
     return { score, gain };
@@ -380,7 +428,20 @@
     return plot(parts);
   }
 
-  const plots = { real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
+  function dexjoco2Plot(m) {
+    const bars = m.rows.map(([name, successes, episodes, rate], i) => {
+      const y = 32 + 51 * i;
+      return group(i, name + " · " + successes + " / " + episodes + " episodes",
+        txt(0, y + 4, name, "category", "start") +
+        rect(94, y - 8, 218, 16, "track-bg") +
+        rect(94, y - 8, 218 * Number(rate) / 100, 16, i ? "sand" : "primary-fill") +
+        txt(382, y + 4, rate + "%", "value", "end") +
+        rect(0, y - 21, 384, 42, "area"));
+    });
+    return plot(bars.join(""));
+  }
+
+  const plots = { dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
   const board = byId("scoreboard"),
     tableBrowser = byId("table-browser"),
     details = byId("results-dialog"),
@@ -388,13 +449,16 @@
   const markupScore = (key) => {
     const { score, gain } = scores(key),
       m = metrics[key];
+    const meta = m.sample
+      ? `<span class="delta">${m.sample}</span><span class="compare">successful episodes</span>`
+      : `<span class="delta">${gain} ${m.deltaUnit}</span><span class="compare">vs. ${m.baseline}</span>`;
     return `<span class="score-row">
      <span class="score-value">${score}<small>${m.unit}</small></span>
-     <span class="score-meta"><span class="delta">${gain} ${m.deltaUnit}</span>
-     <span class="compare">vs. ${m.baseline}</span></span>
+     <span class="score-meta">${meta}</span>
     </span>`;
   };
   const glyph = {
+    dexjoco2: '<rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M18 8h1"/>',
     real: '<path d="M4 20h16M7 20l1.6-6.7M15.4 20l-1.8-5.8M10 9l3-5 6 3-2 4-2-1-2 2M18 10l2 1m0-5 2-1"/><circle cx="11" cy="12" r="3.6"/><circle cx="11" cy="12" r=".7"/>',
     hands:
       '<path d="M6.2 12V5.8a1.45 1.45 0 0 1 2.9 0v5M9.1 7V3.8a1.45 1.45 0 1 1 2.9 0V11m0-5V4.8a1.45 1.45 0 1 1 2.9 0v6.6m0-4a1.45 1.45 0 1 1 2.9 0v7.4A6.6 6.6 0 0 1 11 21.5c-2.4 0-4.1-1-5.7-3.5L2 12.4c-.9-1.7 1.1-3.1 2.4-1.8l3.1 3.3M7.6 14c1.2-1.4 3.8-1.9 5.5-.5"/>',
@@ -406,7 +470,7 @@
   function scoreCard(key) {
     const m = metrics[key],
       { score, gain } = scores(key);
-    return `<button type="button" data-suite="${key}" class="suite" aria-haspopup="dialog" aria-label="${m.name} · ${m.scope}, ${m.metric} ${score}${m.unit}, ${gain} ${m.deltaUnit} vs. ${m.baseline}. View details">
+    return `<button type="button" data-suite="${key}" class="suite" aria-haspopup="dialog" aria-label="${m.name} · ${m.scope}, ${m.metric} ${score}${m.unit}, ${m.sample || `${gain} ${m.deltaUnit} vs. ${m.baseline}`}. View details">
       <span class="suite-title">${titleMark(key)}<span>${m.name}</span><span class="scope">${m.scope}</span>
       <span class="magnify">${symbol("expand")}</span></span>
       ${markupScore(key)}
@@ -545,7 +609,7 @@
         <p class="table-desc">${active.text}</p>
       </div>
       <div class="results-actions">
-        ${(active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=0d6fe8fb4a20#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
+        ${m.guide ? `<a href="${m.guide}" target="_blank" rel="noopener">Evaluation guide ${symbol("ext")}</a>` : (active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=0d6fe8fb4a20#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
         <button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>
       </div>`;

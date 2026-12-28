@@ -1,6 +1,6 @@
 # Paidex Pre-Training
 
-[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Add a Dataset](#adding-a-dataset) · [Training](README.md#training) · [Inference](README.md#inference) · [RVQ](README.md#rvq)
+[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Add a Dataset](#adding-a-dataset) · [Training](README.md#training) · [Inference](README.md#inference) · [RVQ](README.md#rvq) · [DexJoCo2 simulation](../posttrain/README.md#dexjoco2)
 
 Pre-train Paidex at three model sizes or train the RVQ action tokenizer separately.
 

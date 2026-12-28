@@ -14,7 +14,7 @@ from posttrain.runtime import deepspeed_settings, resolve_training
 
 class Profiles(unittest.TestCase):
     def test_profiles(self):
-        for name in ("bench2dex", "handson", "dexjoco-x"):
+        for name in ("bench2dex", "handson", "dexjoco-x", "dexjoco2"):
             c = load_config("configs/" + name + ".yaml")
             api = adapter(c)
             for key in ("build", "batches", "inputs", "prepare", "load", "plan"):

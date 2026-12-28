@@ -1,6 +1,6 @@
 # Paidex Data Preparation
 
-[Paidex](../README.md) · [Hand Representation](#hand-representation) · [Filter and Pack](README.md#filter-and-pack) · [Qwen Annotation](README.md#qwen-annotation) · [Align and Sample](README.md#align-and-sample)
+[Paidex](../README.md) · [Hand Representation](#hand-representation) · [Filter and Pack](README.md#filter-and-pack) · [Qwen Annotation](README.md#qwen-annotation) · [Align and Sample](README.md#align-and-sample) · [DexJoCo2 simulation](../posttrain/README.md#dexjoco2)
 
 Filter human demonstrations, generate scene and hand captions, and align them with the next 32 action frames.
 

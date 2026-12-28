@@ -5,6 +5,7 @@ from .runtime import topology, resolve_training
 
 # Observation layouts and sampler types are policy-specific.
 PROFILES = {
+    "dexjoco2": (62, 62, "front wrist_left wrist_right", "shuffled_episode_groups"),
     "robot": (58, 58, "cam_high cam_fisheye_left cam_fisheye_right", "uniform_segments"),
     "bench2dex": (62, 67, "cam_stereo_left cam_wrist_left cam_wrist_right", "balanced_openings"),
     "handson": (58, 58, "front wrist_left wrist_right", "shuffled_episode_groups"),
@@ -58,6 +59,18 @@ def load_config(path, *, require_steps=False, worker_world=None):
         raise ValueError("Native hand routing requires one flow draw")
     if tc["eval_every"] and name != "dexjoco-x":
         raise ValueError("Only DexJoCo-X has a held-out validation split in these profiles")
+    if name == "dexjoco2":
+        from .adapters.dexjoco2.codec import EXTRA_SOURCES, LAYOUT, dual
+        expected = dict(method="copy_same_hand", source_slots=list(EXTRA_SOURCES),
+                        target_slots=list(range(58, 62)), gain=1.0, shared_parameters=False)
+        if cfg["joint_init"] != expected or cfg["model"]["action_output_hidden_dim"] != 67:
+            raise ValueError("Invalid Sharpa projection layout")
+        if (data["version"] != 2 or data["representation"] != LAYOUT or data["groups"] != ["."]
+                or data["rgb_source"] != "both" or ic["action_format"] != "native"
+                or any(cfg["model"][k] != data[k] for k in ("state_dim", "action_dim", "horizon"))):
+            raise ValueError("Inconsistent DexJoCo2 profile")
+        if data.get("task"):
+            dual(data["task"])
     n = ic["replan"]
     if n == "task_schedule":
         schedules = ic["task_schedule"]

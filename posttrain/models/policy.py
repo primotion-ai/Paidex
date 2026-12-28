@@ -48,7 +48,7 @@ class PaidexPolicy(nn.Module):
             raise ValueError('Head prediction requires joint67, equal hand groups, no head condition or auxiliary losses')
         self.action_group_loss_weights = action_group_loss_weights
         if action_group_loss_weights is not None:
-            if (action_dim != (67 if self.head_prediction else 58) or set(action_group_loss_weights) != {"xyz", "rotation", "joint"}
+            if (action_dim not in ((67,) if self.head_prediction else (58, 62)) or set(action_group_loss_weights) != {"xyz", "rotation", "joint"}
                     or any(not math.isfinite(float(weight)) or float(weight) <= 0
                            for weight in action_group_loss_weights.values())):
                 raise ValueError("Joint58 group loss requires positive XYZ, rotation and joint weights")
@@ -158,15 +158,15 @@ class PaidexPolicy(nn.Module):
                     raise ValueError('Invalid VLM state normalization')
 
         if continuous_state_token is not None:
-            if self.joint58_rvq is not None or self.compute_discrete_loss or self.compute_subtask_loss or state_dim!=58:
-                raise ValueError("State-only prefix requires continuous hand58 supervision")
+            if self.joint58_rvq is not None or self.compute_discrete_loss or self.compute_subtask_loss or state_dim not in (58, 62):
+                raise ValueError("State-only prefix requires 58 or 62 continuous hand coordinates")
             # Preserve the pretrained embedding shape for strict load. There is no action tokenizer.
             self.state_token = int(continuous_state_token["token_id"])
             self.continuous_prefix_only = True
             self.train_rvq_aux = False
             with torch.random.fork_rng(devices=[]):
                 backbone.resize_token_embeddings(int(continuous_state_token["vocab_size"]),mean_resizing=False)
-            self.vlm_state_projector = nn.Sequential(nn.Linear(58, config.hidden_size), nn.SiLU(),
+            self.vlm_state_projector = nn.Sequential(nn.Linear(state_dim, config.hidden_size), nn.SiLU(),
                                                       nn.Linear(config.hidden_size, config.hidden_size))
 
     def init_joint58_rvq(self, config):

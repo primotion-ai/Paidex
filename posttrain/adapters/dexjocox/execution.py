@@ -39,7 +39,7 @@ class Execution:
    out[1-b,:len(u)]=u
   return out
  def plan(self,net,coll,rgb,s):
-  import torch
+  from posttrain.flow import predict_chunk
   from PIL import Image
   state,mask=self.inputs(s)
   # rgb maps front, wrist_right and, on bimanual tasks, wrist_left to HWC uint8.
@@ -49,6 +49,5 @@ class Execution:
   from posttrain.adapters.dexjocox.native import DIMS
   if len(names)==2:sample['images'].append(Image.new('RGB',(256,256)))
   device=next(net.parameters()).device
-  prefix={k:v.to(device) for k,v in coll.encode([sample],'conditioned').items()}
-  with torch.inference_mode(),torch.autocast(device.type,dtype=torch.bfloat16):
-   return net.predict_actions(prefix,torch.tensor(state[None],device=device),torch.tensor(mask[None],device=device),steps=self.steps,hand_counts=[int(h==self.h) for h in DIMS])[0].float().cpu().numpy()
+  return predict_chunk(net,coll,sample,state,mask,device,self.steps,
+                       hand_counts=[int(h==self.h) for h in DIMS])

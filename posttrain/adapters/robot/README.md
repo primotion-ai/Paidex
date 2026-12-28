@@ -1,6 +1,6 @@
 # Real-robot post-training
 
-[Method](METHOD.md) · [Recordings](#robot-recordings) · [SFT](#demonstration-training) · [Yuheng](#yuheng-scoring) · [RL](#policy-update) · [Deployment](#deployment)
+[Method](METHOD.md) · [Recordings](#robot-recordings) · [SFT](#demonstration-training) · [Yuheng](#yuheng-scoring) · [RL](#policy-update) · [Deployment](#deployment) · [DexJoCo2 simulation](../../README.md#dexjoco2)
 
 Paidex learns from demonstrations and then refines its policy using successful autonomous rollouts and expert interventions. The environment determines success. Yuheng assigns credit within each successful episode by comparing observations with reference keyframes. A single flow head learns from the selected segments. Deployment uses Paidex alone.
 

@@ -1,6 +1,6 @@
 # Paidex-Instruction Following
 
-[Dataset](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip) · [Checkpoints](../pretrain/README.md#load-checkpoint)
+[Dataset](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip) · [Checkpoints](../pretrain/README.md#load-checkpoint) · [DexJoCo2 simulation](../posttrain/README.md#dexjoco2)
 
 Given the same image and initial hand pose, does the predicted motion change when the instruction names a different hand or object?
 

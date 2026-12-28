@@ -15,14 +15,20 @@ def masked_mse(prediction, target, mask, sample_weights=None):
 
 
 def joint58_group_mse(prediction, target, mask, sample_weights=None):
-    """Raw masked MSE for XYZ6, rotation12, and joint40 across both hands."""
-    if prediction.shape != target.shape or prediction.shape != mask.shape or prediction.shape[-1] != 58:
-        raise ValueError("Expected matching joint58 prediction, target, and mask")
+    """Group error for the two 29D hand blocks and optional Sharpa extras."""
+    if prediction.shape != target.shape or prediction.shape != mask.shape or prediction.shape[-1] not in (58, 62):
+        raise ValueError("Expected matching 58D or 62D prediction, target, and mask")
     groups = {
         "xyz": (slice(0, 3), slice(29, 32)),
         "rotation": (slice(3, 9), slice(32, 38)),
         "joint": (slice(9, 29), slice(38, 58)),
     }
+    if prediction.shape[-1] == 62:
+        # DexJoCo2 appends four fingers after both hands. Each window has equal
+        # weight irrespective of active hand count or valid trajectory length.
+        groups["joint"] += (slice(58, 62),)
+        if sample_weights is None:
+            sample_weights = prediction.new_ones(prediction.shape[0], dtype=torch.float32)
     return {
         name: masked_mse(
             torch.cat([prediction[..., s] for s in slices], dim=-1),

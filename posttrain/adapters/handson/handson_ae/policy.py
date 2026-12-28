@@ -9,7 +9,7 @@ from .cameras import CAMERAS
 from .model import load_posttrained
 from posttrain.data.processor import build_processor
 from posttrain.data.wrist_stepwise import StepwiseWristNormalizer
-from posttrain.flow import move
+from posttrain.flow import predict_chunk
 from .optical import transform58
 from .vision import HandsOnCollator
 
@@ -25,8 +25,7 @@ class Policy:
  def __call__(self,st,img,prompt,*,steps=10):
   T=self.transform;anchor=transform58(encode(st),np.linalg.inv(T));state=torch.from_numpy(self.st.encode(anchor))
   ims=[Image.fromarray(img[k]).convert('RGB').resize((256,256),Image.Resampling.BICUBIC) for k in CAMERAS]
-  prefix=move(self.collator.encode([dict(state=state,images=ims,instruction=prompt,subtask='')],'conditioned'),self.device)
-  mask=torch.ones((1,32,58),dtype=torch.bool,device=self.device)
-  with torch.autocast(self.device.type,dtype=torch.bfloat16):
-   y=self.model.predict_actions(prefix,state[None].to(self.device),action_mask=mask,steps=steps)[0].float().cpu().numpy()
+  sample=dict(state=state,images=ims,instruction=prompt,subtask='')
+  mask=torch.ones((32,58),dtype=torch.bool,device=self.device)
+  y=predict_chunk(self.model,self.collator,sample,state,mask,self.device,steps)
   return decode(transform58(self.act.decode_absolute(y,anchor),T))

@@ -13,7 +13,7 @@ from posttrain.adapters.dexjocox.batches import Batches
 class RuntimeTests(TestCase):
     @patch.dict(os.environ, {}, clear=True)
     def test_budget(self):
-        for name in ("pretrain-2b", "pretrain-4b", "pretrain-9b", "rvq", "bench2dex", "handson", "dexjoco-x"):
+        for name in ("pretrain-2b", "pretrain-4b", "pretrain-9b", "rvq", "bench2dex", "handson", "dexjoco-x", "dexjoco2"):
             path = f"configs/{name}.yaml"
             load_config(path)
             if name == "rvq" or name.startswith("pretrain-"):
@@ -59,7 +59,7 @@ class RuntimeTests(TestCase):
         from pathlib import Path
         import yaml
         from posttrain.launch import main
-        for name in ("bench2dex", "handson", "dexjoco-x"):
+        for name in ("bench2dex", "handson", "dexjoco-x", "dexjoco2"):
             path = Path(f"configs/{name}.yaml")
             steps = yaml.safe_load(path.read_text())["training"]["max_steps"]
             cfg = load_config(path, require_steps=True)

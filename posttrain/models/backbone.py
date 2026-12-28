@@ -81,6 +81,9 @@ def build_backbone(config):
             return (fused_recurrent_gated_delta_rule if q.is_cuda else _REFERENCE_RECURRENT)(q, *args, **kwargs)
         modeling_qwen3_5.torch_chunk_gated_delta_rule = chunk
         modeling_qwen3_5.torch_recurrent_gated_delta_rule = recurrent
+    if config.get("linear_attention_impl") == "torch":
+        modeling_qwen3_5.torch_chunk_gated_delta_rule = _REFERENCE_CHUNK
+        modeling_qwen3_5.torch_recurrent_gated_delta_rule = _REFERENCE_RECURRENT
     if config.get("tiny", False):
         modeling_qwen3_5.causal_conv1d_fn = _REFERENCE_CONV
         modeling_qwen3_5.torch_chunk_gated_delta_rule = _REFERENCE_CHUNK

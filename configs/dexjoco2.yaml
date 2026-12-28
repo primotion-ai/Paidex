@@ -1,0 +1,102 @@
+stage: posttrain
+benchmark: dexjoco2
+initial_checkpoint: weights/4b
+output: runs/dexjoco2
+data:
+  data_root: datasets/DexJoCo2-LeRobot
+  image_size: 256
+  views:
+  - front
+  - wrist_left
+  - wrist_right
+  state_dim: 62
+  action_dim: 62
+  horizon: 32
+  representation: paidex_optical_sharpa22_bench_core_v1
+  version: 2
+  groups:
+  - .
+  rgb_source: both
+training:
+  max_steps: 60000
+  sampling_strategy: shuffled_episode_groups
+  seed: 42
+  learning_rate: 2.0e-05
+  min_learning_rate: 2.0e-07
+  weight_decay: 0.01
+  adam_betas:
+  - 0.9
+  - 0.95
+  clip_grad_norm: 1.0
+  num_workers: 8
+  prefetch_factor: 2
+  flow_repeats: 1
+  flow_parallel_samples: 1
+  find_unused_parameters: true
+  action_flow_schedule: pi05_noise_beta
+  loss_weights:
+    action: 1.0
+    subtask: 0.0
+    discrete: 0.0
+  action_group_loss_weights:
+    xyz: 1.0
+    rotation: 1.0
+    joint: 1.0
+  compute_discrete_loss: false
+  compute_subtask_loss: false
+  checkpoint_action_layers: true
+  gradient_checkpointing: true
+  windows_per_group: 4
+  sampler_seed: 2026112602
+  noise_seed: 2026112702
+  fla_conv_warmup:
+    enabled: true
+    mode: distributed_full
+    l2norm: true
+    max_tokens: 1025
+inference:
+  checkpoint: weights/dexjoco2
+  flow_steps: 10
+  replan: 16
+  action_format: native
+model:
+  tiny: false
+  local_model_path: models/Qwen3.5-4B
+  load_weights: false
+  dtype: bfloat16
+  action_dim: 62
+  horizon: 32
+  bins: 256
+  mot_width: 1024
+  mot_layers: 32
+  mot_heads: 8
+  state_dim: 62
+  linear_attention_impl: fla
+  vision_attention_impl: batched_sdpa
+  causal_conv_impl: fla
+  compile_backbone_norms: true
+  action_expert: original_joint_prefix_v1
+  use_state: true
+  mot_final_norm: rmsnorm
+  head_motion_conditioning: false
+  head_motion_fps: 30.0
+  head_prediction: false
+  phoenix:
+    enabled: false
+  hand126_rvq:
+    enabled: false
+  joint58_rvq:
+    enabled: false
+    auxiliary_loss_enabled: false
+  head_normalization: null
+  action_output_hidden_dim: 67
+  continuous_state_token:
+    vocab_size: 281090
+    token_id: 281089
+manifest_dir: datasets/cache/dexjoco2
+joint_init:
+  method: copy_same_hand
+  source_slots: [25, 10, 54, 39]
+  target_slots: [58, 59, 60, 61]
+  gain: 1.0
+  shared_parameters: false
