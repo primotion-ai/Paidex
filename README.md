@@ -7,7 +7,7 @@
   <a href="https://primotion-ai.github.io/Paidex/"><img src="docs/assets/figures/readme-project.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/primotion-ai/Paidex"><img src="docs/assets/figures/readme-models.svg" alt="Hugging Face"></a>
   <a href="THIRD_PARTY.md"><img src="docs/assets/figures/readme-licenses.svg" alt="Licenses"></a>
-  <a href="https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark"><img src="docs/assets/figures/readme-benchmark.svg" alt="Benchmark"></a>
+  <a href="https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following"><img src="docs/assets/figures/readme-dataset.svg" alt="Dataset"></a>
 </p>
 
 ---
@@ -21,21 +21,21 @@
 ## 📣 Updates
 
 - [Real-robot post-training](posttrain/adapters/robot/README.md) now supports demonstration fine-tuning and Yuheng-guided reinforcement learning through the Paidex launcher.
-- The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three benchmarks.
+- The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three simulation benchmarks.
 
 ## 📋 To-Do List
 
 - [x] Release the [pre-training code](pretrain/README.md)
 - [x] Release the [post-training code](posttrain/README.md)
 - [x] Release the [model weights](https://huggingface.co/primotion-ai/Paidex/tree/main/weights)
-- [x] Release the [Paidex-Instruction Following benchmark](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) and [evaluation code](evaluation/README.md)
+- [x] Release the [Paidex-Instruction Following dataset](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following) and [evaluation code](evaluation/README.md)
 - [x] Release the [reinforcement learning (RL) code for real robots](posttrain/adapters/robot/README.md)
 
 ---
 
-## 🏆 Benchmark
+## 🏆 Simulation Benchmarks
 
-We evaluate **Paidex** on three dexterous manipulation benchmarks. HandsOn Core-50 tests task completion, DexJoCo-X measures success across seven hand designs, and Bench2Dex reports both a composite score and a success rate.
+We evaluate **Paidex** on three simulated dexterous manipulation benchmarks. HandsOn Core-50 tests task completion, DexJoCo-X measures success across seven hand designs, and Bench2Dex reports both a composite score and a success rate.
 
 | Benchmark | Metric | Paidex |
 | :--- | :--- | ---: |
@@ -56,9 +56,9 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 **Paidex-Instruction Following** uses 1,000 observations from the [Apple EgoDex test split](https://github.com/apple-aiml-research/ml-egodex) and 2,000 paired instructions written for Paidex. Each pair changes either the acting hand or the target object while keeping the image and initial pose fixed.
 
-| Benchmark | Dataset | Evaluation Guide |
+| Dataset | Download | Evaluation Guide |
 | :--- | :--- | :--- |
-| Paidex-Instruction Following | [Hugging Face](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip) | [Run and score](evaluation/README.md) |
+| Paidex-Instruction Following | [Hugging Face](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip) | [Run and score](evaluation/README.md) |
 
 ## 🚀 Getting Started
 

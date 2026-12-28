@@ -1043,15 +1043,20 @@
               or the requested hand. Does the predicted reach change with the instruction?
             </p>
             <p>
-              The <a class="reference-paper" href="assets/figures/fig01-overview.pdf" target="_blank" rel="noopener">Paidex instruction benchmark ↗</a>
+              The <a class="reference-paper" href="https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following" target="_blank" rel="noopener">Paidex-Instruction Following dataset ↗</a>
               contains 1,000 instruction pairs on EgoDex, split evenly between hand and target selection.
               With dense prompts, Paidex passes <strong>55.34%</strong> of hand pairs and
               <strong>25.57%</strong> of target pairs. TouchWAM-Pretrain reaches 21.88% and 2.68%, respectively.
               <a class="reference-paper" href="Paidex.pdf?v=0d6fe8fb4a20#page=10" target="_blank" rel="noopener">Table 5 ↗</a>
             </p>
-            <div id="benchmark" role="region" aria-label="Paidex instruction benchmark">
+            <div class="implementation" aria-label="Open-loop evaluation resources">
+              <span>Open-loop evaluation</span>
+              <a href="https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip" download>Download ZIP<span aria-hidden="true"> ↓</span></a>
+              <a href="https://github.com/primotion-ai/Paidex/blob/main/evaluation/README.md" target="_blank" rel="noopener">Evaluation guide<span aria-hidden="true"> ↗</span></a>
+            </div>
+            <div id="benchmark" role="region" aria-label="Paidex-Instruction Following dataset">
               <div class="bm-title">
-                <strong>Inside the Paidex instruction benchmark</strong>
+                <strong>Inside the dataset</strong>
                 <div class="bm-switch" role="group" aria-label="Group pairs by"><button>Settings</button><button>Activities</button></div>
               </div>
               <div class="bm-grid">
@@ -1324,12 +1329,12 @@
                 <h3>Run Paidex</h3>
                 <div><a href="https://github.com/primotion-ai/Paidex#installation" target="_blank" rel="noopener">Installation<span aria-hidden="true"> ↗</span></a><a href="https://huggingface.co/primotion-ai/Paidex/tree/main/weights" target="_blank" rel="noopener">All model files<span aria-hidden="true"> ↗</span></a></div>
               </div>
-              <p>Each benchmark uses a separate Paidex-4B checkpoint. Select a policy for evaluation or a base model for further training.</p>
+              <p>Each simulation benchmark uses a separate Paidex-4B checkpoint. Select a policy for evaluation or a base model for further training.</p>
               <div class="tabs" role="group" aria-label="Checkpoint type">
-                <button data-release="benchmarks" aria-pressed="true">Benchmark policies</button>
+                <button data-release="benchmarks" aria-pressed="true">Simulation policies</button>
                 <button data-release="base" aria-pressed="false">Base models &amp; RVQ</button>
               </div>
-              <ul data-release-group="benchmarks" aria-label="Benchmark policies">
+              <ul data-release-group="benchmarks" aria-label="Simulation policies">
                   <li>
                     <strong>HandsOn</strong><span>Core-50</span>
                     <small>24.54 GB</small>

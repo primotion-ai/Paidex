@@ -1,6 +1,6 @@
 # Paidex-Instruction Following
 
-[Dataset](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip) · [Checkpoints](../pretrain/README.md#load-checkpoint)
+[Dataset](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Instruction-Following) · [Download ZIP](https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip) · [Checkpoints](../pretrain/README.md#load-checkpoint)
 
 Given the same image and initial hand pose, does the predicted motion change when the instruction names a different hand or object?
 
@@ -19,7 +19,7 @@ Run from the repository root after [installation](../README.md#installation). Th
 
 ```bash
 mkdir -p datasets
-curl -fL 'https://huggingface.co/primotion-ai/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip' -o datasets/paidex-if.zip
+curl -fL 'https://huggingface.co/primotion-ai/Paidex/resolve/main/datasets/Paidex-Instruction-Following/Paidex-Instruction%20Following.zip' -o datasets/paidex-if.zip
 python -m zipfile -e datasets/paidex-if.zip datasets
 python -m evaluation.dataset --data datasets/paidex-if
 ```
