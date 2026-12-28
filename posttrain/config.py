@@ -5,6 +5,7 @@ from .runtime import topology, resolve_training
 
 # Observation layouts and sampler types are policy-specific.
 PROFILES = {
+    "robot": (58, 58, "cam_high cam_fisheye_left cam_fisheye_right", "uniform_segments"),
     "bench2dex": (62, 67, "cam_stereo_left cam_wrist_left cam_wrist_right", "balanced_openings"),
     "handson": (58, 58, "front wrist_left wrist_right", "shuffled_episode_groups"),
     "dexjoco-x": (62, 62, "front wrist_right wrist_left", "hand_task_groups"),
@@ -37,8 +38,14 @@ def load_config(path, *, require_steps=False, worker_world=None):
     name = cfg["benchmark"]
     s, a, views, sampler = PROFILES[name]
     data, tc, ic = (cfg[k] for k in ("data", "training", "inference"))
+    image_size = 448 if name == "robot" else 256
+    if name == "robot":
+        if cfg.get("phase") not in ("sft", "rl") or tc["flow_repeats"] != 1:
+            raise ValueError("Expected robot SFT or RL with one flow draw")
+        if cfg["phase"] == "rl" and not data.get("scores"):
+            raise ValueError("Robot RL requires a progress score directory")
     if (data["state_dim"], data["action_dim"], data["views"], data["image_size"], data["horizon"]) != (
-            s, a, views.split(), 256, 32):
+            s, a, views.split(), image_size, 32):
         raise ValueError("Wrong policy dimensions or camera order")
     resolve_training(tc, devices, require_steps=require_steps)
     if tc["sampling_strategy"] != sampler:

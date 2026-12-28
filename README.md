@@ -20,6 +20,7 @@
 
 ## 📣 Updates
 
+- [Real-robot post-training](posttrain/adapters/robot/README.md) now supports demonstration fine-tuning and Yuheng-guided reinforcement learning through the Paidex launcher.
 - The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three benchmarks.
 
 ## 📋 To-Do List
@@ -28,7 +29,7 @@
 - [x] Release the [post-training code](posttrain/README.md)
 - [x] Release the [model weights](https://huggingface.co/primotion-ai/Paidex/tree/main/weights)
 - [x] Release the [Paidex-Instruction Following benchmark](https://huggingface.co/primotion-ai/Paidex/tree/main/benchmark) and [evaluation code](evaluation/README.md)
-- [ ] Release the reinforcement learning (RL) code for real robots
+- [x] Release the [reinforcement learning (RL) code for real robots](posttrain/adapters/robot/README.md)
 
 ---
 
@@ -68,6 +69,7 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 | Action tokenization | Train or load the RVQ codebook for discrete actions. | [RVQ](pretrain/README.md#rvq) |
 | Pre-training | Train the 2B, 4B, or 9B model with discrete action prediction and continuous flow matching. | [Add a dataset](pretrain/README.md#adding-a-dataset) · [Train](pretrain/README.md#training) · [Run inference](pretrain/README.md#inference) |
 | Post-training | Fine-tune Paidex-4B for a benchmark by selecting its YAML config. | [Adapt a hand](posttrain/README.md#hand-adaptation) · [Fine-tune](posttrain/README.md#training) · [Evaluate](posttrain/README.md#evaluation-guide) |
+| Real robots | Train on demonstrations, score successful rollouts with Yuheng, and refine the policy. | [Recordings](posttrain/adapters/robot/README.md#robot-recordings) · [SFT](posttrain/adapters/robot/README.md#demonstration-training) · [RL](posttrain/adapters/robot/README.md#policy-update) · [Inference](posttrain/adapters/robot/README.md#deployment) |
 
 ### Installation
 

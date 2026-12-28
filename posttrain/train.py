@@ -146,6 +146,8 @@ def train(cfg, probe=False, *, smoke=False):
             if i % tc["checkpoint_every"] == 0 or i == tc["max_steps"]:
                 if rank == 0:
                     export(api.weights(net) if hasattr(api, "weights") else net, out)
+                    if hasattr(api, "save_assets"):
+                        api.save_assets(cfg, out)
                 dist.barrier()
     finally:
         dist.destroy_process_group()

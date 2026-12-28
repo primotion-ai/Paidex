@@ -1,0 +1,42 @@
+{
+  "representation": "tianji_camera_frame_sdk40_wrist_stepwise_v1",
+  "views": ["cam_high", "cam_fisheye_left", "cam_fisheye_right"],
+  "episodes": [
+    {
+      "id": "mug_demo_01",
+      "kind": "demo",
+      "split": "train",
+      "task": "hang_mug",
+      "instruction": "Hang the mug on the hook.",
+      "success": true,
+      "keyframes": [[0,0.0],[25,0.12],[44,0.26],[72,0.45],[93,0.68],[115,0.88],[132,1.0]]
+    },
+    {
+      "id": "mug_auto_01",
+      "kind": "auto",
+      "split": "train",
+      "task": "hang_mug",
+      "instruction": "Hang the mug on the hook.",
+      "success": true,
+      "reference": "mug_demo_01"
+    },
+    {
+      "id": "mug_fix_01",
+      "kind": "correction",
+      "split": "train",
+      "task": "hang_mug",
+      "instruction": "Hang the mug on the hook.",
+      "success": true,
+      "reference": "mug_demo_01",
+      "intervals": [[41,65,"right"],[88,104,"both"]]
+    },
+    {
+      "id": "mug_failed_01",
+      "kind": "auto",
+      "split": "train",
+      "task": "hang_mug",
+      "instruction": "Hang the mug on the hook.",
+      "success": false
+    }
+  ]
+}

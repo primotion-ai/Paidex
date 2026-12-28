@@ -1,8 +1,19 @@
 # Paidex Post-Training
 
-[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Evaluation](README.md#evaluation-guide) · [Hand Adaptation](#hand-adaptation) · [Training](README.md#training)
+[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Evaluation](README.md#evaluation-guide) · [Hand Adaptation](#hand-adaptation) · [Training](README.md#training) · [Real robots](#real-robot-post-training)
 
-All three benchmarks use the same training and inference commands. Choose a benchmark below, then run the commands from the repository root in the [main environment](../README.md#installation).
+The three benchmarks and the real-robot recipes share `posttrain.launch` and `posttrain.infer`. Run the commands from the repository root in the [main environment](../README.md#installation).
+
+## Real-robot post-training
+
+Follow the [robot guide](adapters/robot/README.md) to pack demonstrations, collect rollouts, and score successful action segments. The [SFT recipe](../configs/robot-sft.yaml) starts from Paidex-4B. The [RL recipe](../configs/robot-rl.yaml) loads the SFT checkpoint and weights the flow loss by local progress. Use the dry run to inspect each training command.
+
+```bash
+python -m posttrain.launch --config configs/robot-sft.yaml --dry-run
+python -m posttrain.launch --config configs/robot-rl.yaml --dry-run
+```
+
+Use the [robot inference example](adapters/robot/README.md#deployment) to obtain absolute palm poses and finger targets from either checkpoint.
 
 ## Load Checkpoint
 
