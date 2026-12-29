@@ -135,6 +135,54 @@
         highlight: [2, 4],
       },
     },
+    dexjoco2: {
+      name: "DexJoCo2",
+      scope: "Full · Sync · Vision",
+      metric: "Overall success",
+      unit: "%",
+      sample: "1,229 / 2,700",
+      note: "Paidex is the first model evaluated on the DexJoCo2 leaderboard.",
+      table: "full",
+      source: "https://github.com/brave-eai/dexjoco/blob/main/dexjoco2/docs/leaderboard.md",
+      guide: "https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#dexjoco2",
+      label: "By condition",
+      intro: "Paidex succeeded in 1,229 of 2,700 episodes across 18 tasks. Success fell from 51.63% on Standard to 39.41% on Randomized, a difference of 12.22 percentage points.",
+      columns: ["Condition", "Successes", "Episodes", "Success (%)"],
+      rows: [
+        ["Overall", "1229", "2700", "45.52"],
+        ["Standard", "697", "1350", "51.63"],
+        ["Randomized", "532", "1350", "39.41"],
+      ],
+      text: "We evaluated one 60k checkpoint on the public Full protocol with synchronous vision input. The standard deviation across three seeds was 0.39 percentage points.",
+      extra: {
+        label: "By task",
+        table: "tasks",
+        intro: "Each task has 75 paired trials. Standard and Randomized share the physical setup and vary the visual appearance and instruction wording.",
+        columns: ["Task", "Standard", "Randomized", "Overall"],
+        rows: [
+          ["All tasks", "51.63", "39.41", "45.52"],
+          ["Assembly", "5.33", "2.67", "4.00"],
+          ["Cabinet retrieval", "36.00", "18.67", "27.33"],
+          ["Card swiping", "58.67", "36.00", "47.33"],
+          ["Childproof bottle", "5.33", "21.33", "13.33"],
+          ["Click mouse", "66.67", "42.67", "54.67"],
+          ["Fold glasses", "56.00", "34.67", "45.33"],
+          ["Hammer nail", "85.33", "80.00", "82.67"],
+          ["Hanoi", "68.00", "57.33", "62.67"],
+          ["Insert USB", "24.00", "6.67", "15.33"],
+          ["Microwave cook", "73.33", "57.33", "65.33"],
+          ["Photograph", "44.00", "16.00", "30.00"],
+          ["Pick bucket", "92.00", "72.00", "82.00"],
+          ["Pipette transfer", "29.33", "30.67", "30.00"],
+          ["Power screwdriving", "40.00", "21.33", "30.67"],
+          ["Safe unlocking", "90.67", "76.00", "83.33"],
+          ["Unlock phone", "30.67", "4.00", "17.33"],
+          ["Water plant", "76.00", "84.00", "80.00"],
+          ["Weigh boxes", "48.00", "48.00", "48.00"],
+        ],
+        text: "Success rates (%) for the Paidex 60k checkpoint. Each task contributes 150 episodes.",
+      },
+    },
     bench: {
       name: "Bench2Dex",
       scope: "26 tasks",
@@ -188,53 +236,6 @@
         highlight: [3],
       },
     },
-    dexjoco2: {
-      name: "DexJoCo2",
-      scope: "Full · Sync · Vision",
-      metric: "Overall success",
-      unit: "%",
-      sample: "1,229 / 2,700",
-      table: "full",
-      source: "https://github.com/brave-eai/dexjoco/blob/main/dexjoco2/docs/leaderboard.md",
-      guide: "https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#dexjoco2",
-      label: "By condition",
-      intro: "Paidex succeeded in 1,229 of 2,700 episodes across 18 tasks. Success fell from 51.63% on Standard to 39.41% on Randomized, a difference of 12.22 percentage points.",
-      columns: ["Condition", "Successes", "Episodes", "Success (%)"],
-      rows: [
-        ["Overall", "1229", "2700", "45.52"],
-        ["Standard", "697", "1350", "51.63"],
-        ["Randomized", "532", "1350", "39.41"],
-      ],
-      text: "We evaluated one 60k checkpoint on the public Full protocol with synchronous vision input. The standard deviation across three seeds was 0.39 percentage points.",
-      extra: {
-        label: "By task",
-        table: "tasks",
-        intro: "Each task has 75 paired trials. Standard and Randomized share the physical setup and vary the visual appearance and instruction wording.",
-        columns: ["Task", "Standard", "Randomized", "Overall"],
-        rows: [
-          ["All tasks", "51.63", "39.41", "45.52"],
-          ["Assembly", "5.33", "2.67", "4.00"],
-          ["Cabinet retrieval", "36.00", "18.67", "27.33"],
-          ["Card swiping", "58.67", "36.00", "47.33"],
-          ["Childproof bottle", "5.33", "21.33", "13.33"],
-          ["Click mouse", "66.67", "42.67", "54.67"],
-          ["Fold glasses", "56.00", "34.67", "45.33"],
-          ["Hammer nail", "85.33", "80.00", "82.67"],
-          ["Hanoi", "68.00", "57.33", "62.67"],
-          ["Insert USB", "24.00", "6.67", "15.33"],
-          ["Microwave cook", "73.33", "57.33", "65.33"],
-          ["Photograph", "44.00", "16.00", "30.00"],
-          ["Pick bucket", "92.00", "72.00", "82.00"],
-          ["Pipette transfer", "29.33", "30.67", "30.00"],
-          ["Power screwdriving", "40.00", "21.33", "30.67"],
-          ["Safe unlocking", "90.67", "76.00", "83.33"],
-          ["Unlock phone", "30.67", "4.00", "17.33"],
-          ["Water plant", "76.00", "84.00", "80.00"],
-          ["Weigh boxes", "48.00", "48.00", "48.00"],
-        ],
-        text: "Success rates (%) for the Paidex 60k checkpoint. Each task contributes 150 episodes.",
-      },
-    },
   };
 
   // Compare the two reported settings without attributing the difference to demonstration count.
@@ -279,8 +280,8 @@
     const gain = "+" + (score - base).toFixed(score.split(".")[1].length);
     return { score, gain };
   }
-  const plot = (inner) =>
-    `<svg class="plot" aria-hidden="true" viewBox="0 0 384 168" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  const plot = (inner, height = 168) =>
+    `<svg class="plot" aria-hidden="true" viewBox="0 0 384 ${height}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
   const txt = (x, y, s, cls = "", align = "middle") =>
     `<text x="${x}" y="${y}" class="${cls}" text-anchor="${align}">${s}</text>`;
   const line = (x, y, X, Y, cls = "guide") =>
@@ -429,16 +430,36 @@
   }
 
   function dexjoco2Plot(m) {
-    const bars = m.rows.map(([name, successes, episodes, rate], i) => {
-      const y = 32 + 51 * i;
-      return group(i, name + " · " + successes + " / " + episodes + " episodes",
-        txt(0, y + 4, name, "category", "start") +
-        rect(94, y - 8, 218, 16, "track-bg") +
-        rect(94, y - 8, 218 * Number(rate) / 100, 16, i ? "sand" : "primary-fill") +
-        txt(382, y + 4, rate + "%", "value", "end") +
-        rect(0, y - 21, 384, 42, "area"));
+    const tasks = m.extra.rows.slice(1).sort((a, b) => b[3] - a[3]);
+    const axis = 110, step = 193 / tasks.length;
+    let parts = "";
+    [0, 50, 100].forEach((rate) => {
+      const y = axis - rate;
+      parts += txt(31, y + 4, rate + "%", "tick", "end") + line(38, y, 231, y, rate ? "guide" : "axis");
     });
-    return plot(bars.join(""));
+    tasks.forEach(([name, standard, randomized, overall], i) => {
+      const x = 38 + step * (i + 0.5);
+      parts += group(
+        i,
+        `${name} · Overall ${overall}% · Standard ${standard}% · Randomized ${randomized}%`,
+        rect(x - 4.5, axis - standard, 4.2, standard, "primary-fill grow") +
+          rect(x + 0.3, axis - randomized, 4.2, randomized, "sand grow") +
+          rect(x - step / 2, 5, step, 110, "area"),
+      );
+    });
+    const perTask = Number(m.rows[0][2]) / tasks.length;
+    parts += txt(134, 130, `${tasks.length} tasks · ${perTask} episodes each`, "key");
+    parts += line(245, 4, 245, 132, "divider");
+    m.rows.slice(1).forEach(([name, successes, episodes, rate], i) => {
+      const y = 18 + i * 65;
+      parts += group(
+        i, name + " · " + successes + " / " + episodes + " episodes",
+        keyDot(266, y, name, i ? "gold-fill" : "primary-fill") +
+          txt(261, y + 28, rate + "%", i ? "radar-value ochre" : "radar-value emphasis", "start") +
+          rect(255, y - 15, 128, 51, "area"),
+      );
+    });
+    return plot(parts, 136);
   }
 
   const plots = { dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
@@ -467,15 +488,26 @@
   };
   const titleMark = (key) =>
     `<svg class="suite-symbol" viewBox="0 0 24 24" aria-hidden="true">${glyph[key]}</svg>`;
+  const renderNote = (note) =>
+    note.replace(/\bfirst\b/, '<strong class="release-first">first</strong>');
   function scoreCard(key) {
     const m = metrics[key],
       { score, gain } = scores(key);
-    return `<button type="button" data-suite="${key}" class="suite" aria-haspopup="dialog" aria-label="${m.name} · ${m.scope}, ${m.metric} ${score}${m.unit}, ${m.sample || `${gain} ${m.deltaUnit} vs. ${m.baseline}`}. View details">
+    const comparison = m.sample
+      ? `${m.sample} successful episodes. ${m.rows.slice(1).map(row => row[0] + " " + row[3] + "%").join(", ")}. ${m.note}`
+      : `${gain} ${m.deltaUnit} vs. ${m.baseline}.`;
+    return `<button type="button" data-suite="${key}" class="suite" aria-haspopup="dialog" aria-label="${m.name} · ${m.scope}, ${m.metric} ${score}${m.unit}, ${comparison} View details">
       <span class="suite-title">${titleMark(key)}<span>${m.name}</span><span class="scope">${m.scope}</span>
       <span class="magnify">${symbol("expand")}</span></span>
       ${markupScore(key)}
       <span class="score-unit">${m.metric}</span>
-      <span class="plot-box">${plots[key](m)}<span class="plot-tip" aria-hidden="true" hidden></span></span>
+      ${key === "bench" ? `<span class="bench-summary">
+        <span><b>${m.rows[0].at(-2)}%</b>Mean success</span>
+        <span><b>${m.extra.rows.length}</b>Arm–hand pairs</span>
+      </span>` : ""}
+      <span class="plot-box">${plots[key](m)}
+        ${m.note ? `<span class="suite-note">${renderNote(m.note)}</span>` : ""}
+        <span class="plot-tip" aria-hidden="true" hidden></span></span>
     </button>`;
   }
   function budgetChart() {
@@ -602,7 +634,7 @@
     root.innerHTML = `<div class="bench-menu" role="group" aria-label="Choose a benchmark">${allTabs}</div>
       <div class="detail-report" aria-live="polite">
         <div class="detail-title"><h3>${m.name}<span> · ${m.scope}</span></h3><span class="detail-score">${value} <small>${label}</small></span></div>
-        <p class="finding">${active.intro}</p>
+        <p class="finding">${active.note ? renderNote(active.note) + " " : ""}${active.intro}</p>
         ${variants}
         <div class="scroll-hint" hidden>Scroll for more columns →</div>
         ${makeTable(active)}
