@@ -45,14 +45,10 @@ We evaluate **Paidex** on five simulated dexterous manipulation benchmarks. Hand
 | :--- | :--- | ---: |
 | HandsOn Core-50 | Success rate ↑ | **50.3%** |
 | DexJoCo-X Training v1 | Mean success rate across seven hands ↑ | **70.67%** |
-| [DexJoCo2 Full](posttrain/README.md#dexjoco2) (Sync, Vision) | Overall success rate ↑ | **45.52%** |
-| [RoboCasa-GR1 Tabletop](posttrain/README.md#robocasa-gr1) | Mean success rate across 24 tasks ↑ | **86.17%** |
+| DexJoCo2 Full (Sync, Vision) | Overall success rate ↑ | **45.52%** |
+| RoboCasa-GR1 Tabletop | Mean success rate across 24 tasks ↑ | **86.17%** |
 | Bench2Dex | Composite score ↑ | **72.32** |
 | Bench2Dex (Full) | Success rate ↑ | **61.62%** |
-
-In our evaluation on the public DexJoCo2 Full protocol, Paidex succeeded in **1,229 of 2,700** episodes. Success rates were **51.63%** on Standard and **39.41%** on Randomized.
-
-On [RoboCasa-GR1 Tabletop](https://primotion-ai.github.io/Paidex/#results), a single Paidex checkpoint succeeded in **1,034 of 1,200** episodes (50 per task). Success rates were **80.33%** on the 6 articulated tasks and **88.11%** on the 18 rearrangement tasks.
 
 Each benchmark uses a dedicated checkpoint and configuration with the same inference interface.
 
