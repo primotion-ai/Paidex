@@ -1,0 +1,656 @@
+{
+  "waist": [
+    {
+      "name": "robot0_torso_waist_yaw",
+      "pos": [
+        0.0,
+        0.0,
+        0.0065
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_torso_waist_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -1.05,
+        1.05
+      ]
+    },
+    {
+      "name": "robot0_torso_waist_pitch",
+      "pos": [
+        0.0,
+        0.0,
+        0.055
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_torso_waist_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -0.52,
+        1.22
+      ]
+    },
+    {
+      "name": "robot0_torso_waist_roll",
+      "pos": [
+        0.0,
+        0.0,
+        0.085
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_torso_waist_roll",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -0.7,
+        0.7
+      ]
+    }
+  ],
+  "ego": [
+    {
+      "name": "robot0_head_yaw",
+      "pos": [
+        0.001,
+        -0.00022551,
+        0.295
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "robot0_head_roll",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "robot0_head_pitch",
+      "pos": [
+        0.0,
+        5.373e-05,
+        0.036
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "egoview",
+      "pos": [
+        0.229828,
+        0.0,
+        0.0905
+      ],
+      "quat": [
+        0.676676,
+        0.205205,
+        -0.205205,
+        -0.676676
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    }
+  ],
+  "left": [
+    {
+      "name": "robot0_left_arm_mount",
+      "pos": [
+        0.0,
+        0.12661,
+        0.21727
+      ],
+      "quat": [
+        0.976289,
+        0.216473,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "robot0_l_upper_arm_pitch",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_shoulder_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_l_upper_arm_roll",
+      "pos": [
+        0.0,
+        0.067,
+        0.0
+      ],
+      "quat": [
+        0.976289,
+        -0.216473,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_shoulder_roll",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_l_upper_arm_yaw",
+      "pos": [
+        0.0,
+        0.040004,
+        -0.057502
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_shoulder_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_l_lower_arm_pitch",
+      "pos": [
+        0.0,
+        1.28869e-05,
+        -0.188546
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_elbow_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot0_l_hand_yaw",
+      "pos": [
+        0.0,
+        0.0,
+        -0.0405043
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_wrist_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_l_hand_roll",
+      "pos": [
+        0.0,
+        1.3775e-05,
+        -0.20155
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_wrist_roll",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "robot0_l_hand_pitch",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_l_wrist_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "robot0_left_eef",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.707107,
+        0.0,
+        0.0,
+        0.707107
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_left_left_hand",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.707107,
+        0.707107,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_left_eef",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.707107,
+        0.0,
+        -0.707107,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_left_grip_site",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    }
+  ],
+  "right": [
+    {
+      "name": "robot0_right_arm_mount",
+      "pos": [
+        0.0,
+        -0.12664,
+        0.21725
+      ],
+      "quat": [
+        0.976303,
+        -0.216409,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "robot0_r_upper_arm_pitch",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_shoulder_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_r_upper_arm_roll",
+      "pos": [
+        0.0,
+        -0.067,
+        0.0
+      ],
+      "quat": [
+        0.976303,
+        0.216409,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_shoulder_roll",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot0_r_upper_arm_yaw",
+      "pos": [
+        0.0,
+        -0.039996,
+        -0.057473
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_shoulder_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_r_lower_arm_pitch",
+      "pos": [
+        0.0,
+        1.28859e-05,
+        -0.18853
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_elbow_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot0_r_hand_yaw",
+      "pos": [
+        0.0,
+        0.0,
+        -0.0405
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_wrist_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "robot0_r_hand_roll",
+      "pos": [
+        0.0,
+        1.3775e-05,
+        -0.20153
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_wrist_roll",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "robot0_r_hand_pitch",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "robot0_r_wrist_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": [
+        -1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "robot0_right_eef",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        -0.707107,
+        0.0,
+        0.0,
+        0.707107
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_right_right_hand",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.707107,
+        0.707107,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_right_eef",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.707107,
+        0.0,
+        -0.707107,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "gripper0_right_grip_site",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "axis": null,
+      "limits": null
+    }
+  ]
+}

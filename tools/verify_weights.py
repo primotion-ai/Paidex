@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import struct
 
-COUNTS = {"dexjoco2":1134, "2b":932, "4b":1134, "9b":1170, "rvq":904, "bench2dex":1138, "handson":1134, "dexjoco-x":1194}
+COUNTS = {"robocasa-gr1":1145, "dexjoco2":1134, "2b":932, "4b":1134, "9b":1170, "rvq":904, "bench2dex":1138, "handson":1134, "dexjoco-x":1194}
 
 
 def verify(p, count):
@@ -41,13 +41,7 @@ if __name__ == "__main__":
     for line in sums:
         expected, name = line.split()
         path = args.root / name
-        if name == "dexjoco2/normalization.json":
-            stats = json.loads(path.read_text())
-            if (stats["layout"]["id"] != "paidex_optical_sharpa22_bench_core_v1"
-                    or stats["episodes"] != 1800 or stats["fit_split"] != "train"):
-                raise ValueError("Unexpected DexJoCo2 normalization statistics")
-        else:
-            verify(path, COUNTS[path.parent.name])
+        verify(path, COUNTS[path.parent.name])
         if args.sha256:
             with path.open("rb") as f:
                 if hashlib.file_digest(f, "sha256").hexdigest() != expected:

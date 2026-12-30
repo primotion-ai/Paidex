@@ -5,6 +5,7 @@ from .runtime import topology, resolve_training
 
 # Observation layouts and sampler types are policy-specific.
 PROFILES = {
+    "robocasa-gr1": (58, 58, "ego_view", "shuffled_episode_groups"),
     "dexjoco2": (62, 62, "front wrist_left wrist_right", "shuffled_episode_groups"),
     "robot": (58, 58, "cam_high cam_fisheye_left cam_fisheye_right", "uniform_segments"),
     "bench2dex": (62, 67, "cam_stereo_left cam_wrist_left cam_wrist_right", "balanced_openings"),
@@ -39,7 +40,7 @@ def load_config(path, *, require_steps=False, worker_world=None):
     name = cfg["benchmark"]
     s, a, views, sampler = PROFILES[name]
     data, tc, ic = (cfg[k] for k in ("data", "training", "inference"))
-    image_size = 448 if name == "robot" else 256
+    image_size = 448 if name in ("robot", "robocasa-gr1") else 256
     if name == "robot":
         if cfg.get("phase") not in ("sft", "rl") or tc["flow_repeats"] != 1:
             raise ValueError("Expected robot SFT or RL with one flow draw")

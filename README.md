@@ -20,9 +20,10 @@
 
 ## 📣 Updates
 
+- [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) is available with the [50k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/robocasa-gr1) and a learned joint prior for whole-body inverse kinematics.
 - [DexJoCo2](posttrain/README.md#dexjoco2) is available with [training and inference code](posttrain/adapters/dexjoco2) and the [60k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2).
 - [Real-robot post-training](posttrain/adapters/robot/README.md) now supports demonstration fine-tuning and Yuheng-guided reinforcement learning through the Paidex launcher.
-- The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all four simulation benchmarks.
+- The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all five simulation benchmarks.
 
 ## 📋 To-Do List
 
@@ -36,17 +37,20 @@
 
 ## 🏆 Simulation Benchmarks
 
-We evaluate **Paidex** on four simulated dexterous manipulation benchmarks. HandsOn Core-50 tests task completion. DexJoCo-X measures success across seven hand designs. DexJoCo2 pairs Standard and Randomized episodes across 18 tasks. Bench2Dex reports both a composite score and a success rate.
+We evaluate **Paidex** on five simulated dexterous manipulation benchmarks. HandsOn Core-50 tests task completion. DexJoCo-X measures success across seven hand designs. DexJoCo2 pairs Standard and Randomized episodes across 18 tasks. Bench2Dex reports both a composite score and a success rate. RoboCasa-GR1 tests tabletop manipulation with two dexterous hands and a movable waist.
 
 | Benchmark | Metric | Paidex |
 | :--- | :--- | ---: |
 | HandsOn Core-50 | Success rate ↑ | **50.3%** |
 | DexJoCo-X Training v1 | Mean success rate across seven hands ↑ | **70.67%** |
 | [DexJoCo2 Full](posttrain/README.md#dexjoco2) (Sync, Vision) | Overall success rate ↑ | **45.52%** |
+| [RoboCasa-GR1 Tabletop](posttrain/README.md#robocasa-gr1) | Mean success rate across 24 tasks ↑ | **85.08%** |
 | Bench2Dex | Composite score ↑ | **72.32** |
 | Bench2Dex (Full) | Success rate ↑ | **61.62%** |
 
 In our evaluation on the public DexJoCo2 Full protocol, Paidex succeeded in **1,229 of 2,700** episodes. Success rates were **51.63%** on Standard and **39.41%** on Randomized.
+
+On RoboCasa-GR1 Tabletop, Paidex completed **1,021 of 1,200** closed-loop episodes across 24 tasks with 50 episodes per task.
 
 Each benchmark uses a dedicated checkpoint and configuration with the same inference interface.
 
@@ -55,6 +59,7 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 | HandsOn | [Paidex-HandsOn](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/handson) | [HandsOn](posttrain/README.md#handson) |
 | DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
 | DexJoCo2 | [Paidex-DexJoCo2](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2) | [DexJoCo2](posttrain/README.md#dexjoco2) |
+| RoboCasa-GR1 | [Paidex-RoboCasa-GR1](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/robocasa-gr1) | [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) |
 | Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
 ## 📊 Open-Loop Evaluation
@@ -87,6 +92,16 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
+For inference with a Paidex checkpoint, download only the [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/main) configuration, tokenizer, processors and chat template. All five benchmarks use `4B`. For Paidex-2B or Paidex-9B, set `QWEN_SIZE` to `2B` or `9B`.
+
+```bash
+QWEN_SIZE=4B
+hf download "Qwen/Qwen3.5-$QWEN_SIZE" \
+  config.json tokenizer.json tokenizer_config.json vocab.json merges.txt \
+  preprocessor_config.json video_preprocessor_config.json chat_template.jinja \
+  --local-dir "models/Qwen3.5-$QWEN_SIZE"
+```
+
 ### Checkpoints
 
 | Model | Checkpoint | Guide |
@@ -96,7 +111,7 @@ python -m pip check
 | Paidex-9B | [`weights/9b/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/9b) | [Pre-training](pretrain/README.md#load-checkpoint) |
 | Paidex-RVQ | [`weights/rvq/`](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/rvq) | [Action tokenizer](pretrain/README.md#rvq) |
 
-Place each `model.safetensors` in its model directory. Benchmark checkpoints go in `weights/handson/`, `weights/dexjoco-x/`, `weights/dexjoco2/`, and `weights/bench2dex/`. Keep the DexJoCo2 `normalization.json` next to its weights. Run `python tools/verify_weights.py weights --sha256` to verify the full set.
+Place each `model.safetensors` in its model directory. Benchmark checkpoints go in `weights/handson/`, `weights/dexjoco-x/`, `weights/dexjoco2/`, `weights/bench2dex/`, and `weights/robocasa-gr1/`. Run `python tools/verify_weights.py weights --sha256` to verify the full set.
 
 ### Training Settings
 

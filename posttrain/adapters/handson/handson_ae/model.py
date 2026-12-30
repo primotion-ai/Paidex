@@ -82,7 +82,7 @@ def load_pretrained(config):
     return model, report
 
 
-def load_posttrained(directory, config):
+def load_posttrained(directory, config, *, state=None):
     """Load the consolidated SFT checkpoint directly, once, without loading a base snapshot."""
     import yaml
     directory = Path(directory)
@@ -97,7 +97,8 @@ def load_posttrained(directory, config):
                     torch.nn.GELU(approximate='tanh'),
                     torch.nn.Linear(hidden, 58, bias=False))
     from safetensors.torch import load_file
-    state = load_file(str(directory/'model.safetensors'))
+    if state is None:
+        state = load_file(str(directory/'model.safetensors'))
     result = model.load_state_dict(state, strict=True, assign=True)
     model.backbone.tie_weights()
     if any(p.is_meta for p in model.parameters()):

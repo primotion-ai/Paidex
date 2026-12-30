@@ -26,7 +26,7 @@ python -m evaluation.dataset --data datasets/paidex-if
 
 ## Run Paidex
 
-Follow the [base model setup](../pretrain/README.md#load-checkpoint) for 2B, 4B or 9B. For example, use `weights/4b/model.safetensors` and the Qwen3.5-4B processor and configuration for the following run. Choose `rvq` to evaluate discrete predictions with `weights/rvq/model.safetensors`. Use a new run directory for each experiment.
+Follow the [base model setup](../pretrain/README.md#load-checkpoint) for 2B, 4B or 9B. For example, use `weights/4b/model.safetensors` for the following run. Choose `rvq` to evaluate discrete predictions with `weights/rvq/model.safetensors`. Use a new run directory for each experiment.
 
 ```bash
 SIZE=4b

@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..checkpoint_stats import statistics_path
 from ..handson.bridge import RankBatches, inputs
 from .codec import Norm, decode, dual, encode
 from .dataset import Frames, black_image
@@ -65,7 +66,7 @@ def load(cfg, device):
     from .network import network
 
     ck = Path(cfg["inference"]["checkpoint"])
-    stats = (ck.parent if ck.is_file() else ck) / "normalization.json"
+    stats = statistics_path(ck, __file__)
     raw = json.loads(stats.read_text())
     if raw["groups"] != cfg["data"]["groups"] or raw.get("task") != cfg["data"].get("task"):
         raise ValueError("Checkpoint and dataset configuration mismatch")

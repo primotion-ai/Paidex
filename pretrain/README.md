@@ -6,13 +6,13 @@ Pre-train Paidex at three model sizes or train the RVQ action tokenizer separate
 
 ## Load Checkpoint
 
-Download the [checkpoints](../README.md#checkpoints) and place the Qwen3.5 configuration, tokenizer, image processor, and chat template in the matching directory.
+Download the [Paidex checkpoint](../README.md#checkpoints) for your model size.
 
-| Model | Config | Qwen3.5 |
-|---|---|---|
-| Paidex-2B | [pretrain-2b.yaml](../configs/pretrain-2b.yaml) | `models/Qwen3.5-2B/` |
-| Paidex-4B | [pretrain-4b.yaml](../configs/pretrain-4b.yaml) | `models/Qwen3.5-4B/` |
-| Paidex-9B | [pretrain-9b.yaml](../configs/pretrain-9b.yaml) | `models/Qwen3.5-9B/` |
+| Model | Config |
+|---|---|
+| Paidex-2B | [pretrain-2b.yaml](../configs/pretrain-2b.yaml) |
+| Paidex-4B | [pretrain-4b.yaml](../configs/pretrain-4b.yaml) |
+| Paidex-9B | [pretrain-9b.yaml](../configs/pretrain-9b.yaml) |
 
 Set `SIZE` to `2b`, `4b`, or `9b`. Run the commands from the repository root.
 

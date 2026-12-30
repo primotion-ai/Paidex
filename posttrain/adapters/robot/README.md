@@ -6,7 +6,7 @@ Paidex learns from demonstrations and then refines its policy using successful a
 
 ## Setup
 
-Run commands from the Paidex repository root. Install the [Paidex environment](../../../README.md#installation) for recording conversion, training and inference. Place [Paidex-4B](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/4b) in `weights/4b/model.safetensors` and the Qwen3.5-4B configuration, tokenizer, image processor and chat template in `models/Qwen3.5-4B/`.
+Run commands from the Paidex repository root. Install the [Paidex environment](../../../README.md#installation) for recording conversion, training and inference. Place [Paidex-4B](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/4b) in `weights/4b/model.safetensors`.
 
 | Phase | Config | Initial checkpoint | Output | Updates |
 |---|---|---|---|---:|
