@@ -18,6 +18,8 @@
 
 **Dense interaction captions** describe the scene, what each hand is doing, and the goal of each action. Aligning these captions with motion helps Paidex distinguish different actions in the same scene and recognize similar skills across scenes.
 
+[Paidex-Human100K-Dense](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Human100K-Dense)
+
 ## 📣 Updates
 
 - [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) is available with the [50k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/318df468ca0001867e51e976e7857894b58dc49e/weights/robocasa-gr1) and a learned joint prior for whole-body inverse kinematics.
