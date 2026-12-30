@@ -239,39 +239,40 @@
     gr1: {
       name: "RoboCasa-GR1",
       scope: "Tabletop",
-      metric: "Mean success across 24 tasks",
+      metric: "Overall success",
       unit: "%",
-      sample: "1,034 / 1,200",
-      table: "groups",
+      deltaUnit: "pp",
+      baseline: "DexWLA",
       guide: "https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#robocasa-gr1",
       source: "https://github.com/NVIDIA/Isaac-GR00T/tree/main/examples/robocasa-gr1-tabletop-tasks",
-      label: "By task group",
-      intro: "We evaluated a single Paidex checkpoint on the Fourier GR-1 humanoid with 50 episodes per task. Each of the 24 tasks contributes equally to the overall success rate.",
-      columns: ["Task group", "Successes", "Episodes", "Success (%)"],
+      label: "By policy",
+      table: 21,
+      intro: "Success rates on RoboCasa-GR1 Tabletop across six articulated tasks and 18 rearrangement tasks.",
+      columns: ["Policy", "Articulated (%)", "Rearrangement (%)", "Overall (%)"],
       rows: [
-        ["Overall", "1034", "1200", "86.17"],
-        ["Articulated", "241", "300", "80.33"],
-        ["Rearrangement", "793", "900", "88.11"],
+        ["Paidex", "80.33", "88.11", "86.17"],
+        ["DexWLA", "—", "—", "85.08"],
+        ["Phoenix-MWA", "84.3", "82.1", "82.7"],
+        ["VLD-WAM (DiT-L)", "72.3", "85.4", "82.2"],
+        ["LAWA", "73.0", "83.4", "80.8"],
+        ["StarVLA", "43.7", "50.4", "48.8"],
+        ["GR00T N1.6", "24.17", "55.43", "47.61"],
+        ["GR00T N1.7", "54.17", "41.29", "44.5"],
+        ["π₀.₅", "45.00", "38.44", "40.08"],
+        ["π₀", "34.3", "20.8", "24.2"],
       ],
-      text: "The six articulated tasks require the robot to place an object inside a drawer, cabinet or microwave and then close it. The 18 rearrangement tasks involve moving objects between surfaces and containers.",
+      text: "Selected comparisons from Table 21 of the Paidex manuscript. A dash indicates that the source did not report a breakdown by task group.",
       extra: {
-        label: "By policy",
-        table: 21,
-        intro: "Success rates on RoboCasa-GR1 Tabletop across six articulated tasks and 18 rearrangement tasks.",
-        columns: ["Policy", "Articulated (%)", "Rearrangement (%)", "Overall (%)"],
+        table: "groups",
+        label: "By task group",
+        intro: "We evaluated a single Paidex checkpoint on the Fourier GR-1 humanoid with 50 episodes per task. Each of the 24 tasks contributes equally to the overall success rate.",
+        columns: ["Task group", "Successes", "Episodes", "Success (%)"],
         rows: [
-          ["Paidex", "80.33", "88.11", "86.17"],
-          ["DexWLA", "—", "—", "85.08"],
-          ["Phoenix-MWA", "84.3", "82.1", "82.7"],
-          ["VLD-WAM (DiT-L)", "72.3", "85.4", "82.2"],
-          ["LAWA", "73.0", "83.4", "80.8"],
-          ["StarVLA", "43.7", "50.4", "48.8"],
-          ["GR00T N1.6", "24.17", "55.43", "47.61"],
-          ["GR00T N1.7", "54.17", "41.29", "44.5"],
-          ["π₀.₅", "45.00", "38.44", "40.08"],
-          ["π₀", "34.3", "20.8", "24.2"],
+          ["Overall", "1034", "1200", "86.17"],
+          ["Articulated", "241", "300", "80.33"],
+          ["Rearrangement", "793", "900", "88.11"],
         ],
-        text: "Selected comparisons from Table 21 of the Paidex manuscript. A dash indicates that the source did not report a breakdown by task group.",
+        text: "The six articulated tasks require the robot to place an object inside a drawer, cabinet or microwave and then close it. The 18 rearrangement tasks involve moving objects between surfaces and containers.",
       },
     },
   };
@@ -501,18 +502,30 @@
   }
 
   function gr1Plot(m) {
-    const bars = m.rows.slice(1).map(([name, successes, episodes, rate], i) => {
-      const y = 24 + i * 76;
-      const tasks = Number(episodes) / 50;
-      return group(i, name + " · " + successes + " / " + episodes + " successful episodes",
-        txt(4, y, name, "value", "start") +
-        txt(134, y, tasks + " tasks", "key", "start") +
-        txt(380, y, rate + "%", "radar-value " + (i ? "ochre" : "emphasis"), "end") +
-        rect(4, y + 13, 376, 15, "pale") +
-        rect(4, y + 13, 376 * Number(rate) / 100, 15, i ? "gold-fill" : "primary-fill") +
-        rect(0, y - 23, 384, 57, "area"));
+    const columns = [
+      ["Articulated", 109, 82],
+      ["Rearrangement", 195, 103],
+      ["Overall", 302, 82],
+    ];
+    const best = columns.map((_, j) => Math.max(...m.rows.map(row => Number(row[j + 1]) || 0)));
+    let parts = rect(1, 4, 10, 10, "gr-best") + txt(17, 13.5, "Column best", "key", "start");
+    columns.forEach(([label, x, width]) => {
+      parts += txt(x + width / 2, 13.5, label, "key");
     });
-    return plot(bars.join(""), 136);
+    m.rows.slice(0, 5).forEach(([name, ...values], i) => {
+      const y = 22 + i * 29;
+      const gap = (Number(m.rows[0][3]) - Number(values[2])).toFixed(2);
+      const tip = i ? `${name} · ${values[2]}% overall · Paidex +${gap} pp` : "Paidex · 1,034 / 1,200 successful episodes";
+      let cells = txt(1, y + 17, name, i ? "category" : "value emphasis", "start");
+      columns.forEach(([, x, width], j) => {
+        const value = values[j], winner = Number(value) === best[j];
+        const shade = value === "—" ? "gr-missing" : winner ? "gr-best" : "gr-cell";
+        cells += rect(x, y, width, 25, shade);
+        cells += txt(x + width / 2, y + 17, value === "—" ? value : value + "%", winner ? "value gr-winner" : "category");
+      });
+      parts += group(i, tip, cells + rect(0, y, 384, 25, "area"));
+    });
+    return plot(parts);
   }
 
   const plots = { gr1: gr1Plot, dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
