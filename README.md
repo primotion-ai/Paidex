@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://primotion-ai.github.io/Paidex/Paidex.pdf?v=0d6fe8fb4a20"><img src="docs/assets/figures/readme-paper.svg" alt="Paper"></a>
+  <a href="https://primotion-ai.github.io/Paidex/Paidex.pdf?v=890fd53e0daa"><img src="docs/assets/figures/readme-paper.svg" alt="Paper"></a>
   <a href="https://primotion-ai.github.io/Paidex/"><img src="docs/assets/figures/readme-project.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/primotion-ai/Paidex"><img src="docs/assets/figures/readme-models.svg" alt="Hugging Face"></a>
   <a href="THIRD_PARTY.md"><img src="docs/assets/figures/readme-licenses.svg" alt="Licenses"></a>
