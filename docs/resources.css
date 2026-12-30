@@ -64,7 +64,7 @@
 @container (max-width: 310px) {
   .suite[data-suite="dexjoco2"] .scope { font-size: 9px; padding-left: 6px; }
 }
-.suite[data-suite="bench"] { grid-column: 1 / -1; }
+.suite:is([data-suite="bench"], [data-suite="gr1"]) { grid-column: 1 / -1; }
 .bench-summary {
   display: flex;
   gap: 22px;
@@ -82,13 +82,13 @@
 }
 .bench-summary span + span { border-left: 1px solid var(--hair); padding-left: 22px; }
 @container (min-width: 661px) {
-  .suite[data-suite="bench"] {
+  .suite:is([data-suite="bench"], [data-suite="gr1"]) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 32px;
     align-content: center;
   }
-  .suite[data-suite="bench"] .plot-box {
+  .suite:is([data-suite="bench"], [data-suite="gr1"]) .plot-box {
     grid-area: 1 / 2 / 5 / 3;
     margin: 0;
     padding: 0;

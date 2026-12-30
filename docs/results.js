@@ -236,6 +236,44 @@
         highlight: [3],
       },
     },
+    gr1: {
+      name: "RoboCasa-GR1",
+      scope: "Tabletop",
+      metric: "Mean success across 24 tasks",
+      unit: "%",
+      sample: "1,034 / 1,200",
+      table: "groups",
+      guide: "https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#robocasa-gr1",
+      source: "https://github.com/NVIDIA/Isaac-GR00T/tree/main/examples/robocasa-gr1-tabletop-tasks",
+      label: "By task group",
+      intro: "We evaluated a single Paidex checkpoint on the Fourier GR-1 humanoid with 50 episodes per task. Each of the 24 tasks contributes equally to the overall success rate.",
+      columns: ["Task group", "Successes", "Episodes", "Success (%)"],
+      rows: [
+        ["Overall", "1034", "1200", "86.17"],
+        ["Articulated", "241", "300", "80.33"],
+        ["Rearrangement", "793", "900", "88.11"],
+      ],
+      text: "The six articulated tasks require the robot to place an object inside a drawer, cabinet or microwave and then close it. The 18 rearrangement tasks involve moving objects between surfaces and containers.",
+      extra: {
+        label: "By policy",
+        table: 21,
+        intro: "Success rates on RoboCasa-GR1 Tabletop across six articulated tasks and 18 rearrangement tasks.",
+        columns: ["Policy", "Articulated (%)", "Rearrangement (%)", "Overall (%)"],
+        rows: [
+          ["Paidex", "80.33", "88.11", "86.17"],
+          ["DexWLA", "—", "—", "85.08"],
+          ["Phoenix-MWA", "84.3", "82.1", "82.7"],
+          ["VLD-WAM (DiT-L)", "72.3", "85.4", "82.2"],
+          ["LAWA", "73.0", "83.4", "80.8"],
+          ["StarVLA", "43.7", "50.4", "48.8"],
+          ["GR00T N1.6", "24.17", "55.43", "47.61"],
+          ["GR00T N1.7", "54.17", "41.29", "44.5"],
+          ["π₀.₅", "45.00", "38.44", "40.08"],
+          ["π₀", "34.3", "20.8", "24.2"],
+        ],
+        text: "Selected comparisons from Table 21 of the Paidex manuscript. A dash indicates that the source did not report a breakdown by task group.",
+      },
+    },
   };
 
   // Compare the two reported settings without attributing the difference to demonstration count.
@@ -462,7 +500,22 @@
     return plot(parts, 136);
   }
 
-  const plots = { dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
+  function gr1Plot(m) {
+    const bars = m.rows.slice(1).map(([name, successes, episodes, rate], i) => {
+      const y = 24 + i * 76;
+      const tasks = Number(episodes) / 50;
+      return group(i, name + " · " + successes + " / " + episodes + " successful episodes",
+        txt(4, y, name, "value", "start") +
+        txt(134, y, tasks + " tasks", "key", "start") +
+        txt(380, y, rate + "%", "radar-value " + (i ? "ochre" : "emphasis"), "end") +
+        rect(4, y + 13, 376, 15, "pale") +
+        rect(4, y + 13, 376 * Number(rate) / 100, 15, i ? "gold-fill" : "primary-fill") +
+        rect(0, y - 23, 384, 57, "area"));
+    });
+    return plot(bars.join(""), 136);
+  }
+
+  const plots = { gr1: gr1Plot, dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
   const board = byId("scoreboard"),
     tableBrowser = byId("table-browser"),
     details = byId("results-dialog"),
@@ -479,6 +532,7 @@
     </span>`;
   };
   const glyph = {
+    gr1: '<path d="M3 10l9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>',
     dexjoco2: '<rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M18 8h1"/>',
     real: '<path d="M4 20h16M7 20l1.6-6.7M15.4 20l-1.8-5.8M10 9l3-5 6 3-2 4-2-1-2 2M18 10l2 1m0-5 2-1"/><circle cx="11" cy="12" r="3.6"/><circle cx="11" cy="12" r=".7"/>',
     hands:
@@ -494,7 +548,7 @@
     const m = metrics[key],
       { score, gain } = scores(key);
     const comparison = m.sample
-      ? `${m.sample} successful episodes. ${m.rows.slice(1).map(row => row[0] + " " + row[3] + "%").join(", ")}. ${m.note}`
+      ? `${m.sample} successful episodes. ${m.rows.slice(1).map(row => row[0] + " " + row[3] + "%").join(", ")}.${m.note ? " " + m.note : ""}`
       : `${gain} ${m.deltaUnit} vs. ${m.baseline}.`;
     return `<button type="button" data-suite="${key}" class="suite" aria-haspopup="dialog" aria-label="${m.name} · ${m.scope}, ${m.metric} ${score}${m.unit}, ${comparison} View details">
       <span class="suite-title">${titleMark(key)}<span>${m.name}</span><span class="scope">${m.scope}</span>
@@ -504,6 +558,10 @@
       ${key === "bench" ? `<span class="bench-summary">
         <span><b>${m.rows[0].at(-2)}%</b>Mean success</span>
         <span><b>${m.extra.rows.length}</b>Arm–hand pairs</span>
+      </span>` : ""}
+      ${key === "gr1" ? `<span class="bench-summary">
+        <span><b>24</b>Tabletop tasks</span>
+        <span><b>50</b>Episodes per task</span>
       </span>` : ""}
       <span class="plot-box">${plots[key](m)}
         ${m.note ? `<span class="suite-note">${renderNote(m.note)}</span>` : ""}
@@ -643,7 +701,7 @@
       <div class="results-actions">
         ${m.guide ? `<a href="${m.guide}" target="_blank" rel="noopener">Evaluation guide ${symbol("ext")}</a>` : (active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=0d6fe8fb4a20#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
-        <button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>
+        ${chosen === "gr1" ? "" : `<button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>`}
       </div>`;
     byId("result-position").textContent = " / 0" + (keys.indexOf(chosen) + 1);
     all(".table-play",root).forEach(button => {
@@ -656,7 +714,8 @@
         if(partial)document.querySelector('#viewer [data-metric="part"]').click();
       };
     });
-    root.querySelector(".save-data").onclick = () => exportCSV(active);
+    const download = root.querySelector(".save-data");
+    if (download) download.onclick = () => exportCSV(active);
     all("[data-choice]", root).forEach((btn) =>
       btn.addEventListener("click", () => {
         const val = btn.dataset.choice;
