@@ -26,7 +26,7 @@ Choose `TASK` below. Save `state` and the named RGB images in `observation.npz` 
 | [HandsOn](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/handson) | `handson` | 52 values | `front`, `wrist_left`, `wrist_right` | `instruction` |
 | [DexJoCo-X](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco-x) | `dexjoco-x` | `(2, 31)`, right then left | `front`, `wrist_right` | `hand`, `task_id`, `contract` |
 | [DexJoCo2](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2) | `dexjoco2` | 31 or 62 values, right first | `front`, `wrist_right` | `task_id`, `instruction` |
-| [RoboCasa-GR1](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/robocasa-gr1) | `robocasa-gr1` | 29 joints: left arm, left hand, right arm, right hand, waist | `ego_view` | `instruction` |
+| [RoboCasa-GR1](https://huggingface.co/primotion-ai/Paidex/tree/318df468ca0001867e51e976e7857894b58dc49e/weights/robocasa-gr1) | `robocasa-gr1` | 29 joints: left arm, left hand, right arm, right hand, waist | `ego_view` | `instruction` |
 | [Bench2Dex](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/bench2dex) | `bench2dex` | Joint positions | `cam_stereo_left`, `cam_wrist_left`, `cam_wrist_right` | `task_id`, `instruction` |
 
 For DexJoCo-X and DexJoCo2, add `wrist_left` for bimanual tasks. DexJoCo2 `cabinet_retrieval` uses only `front`. Use 256 × 256 RGB for DexJoCo-X and RoboCasa-GR1.
@@ -36,7 +36,8 @@ Download and check the weights, then save the first command to `command.npy`.
 ```bash
 TASK=handson
 export CFG="configs/$TASK.yaml"
-hf download primotion-ai/Paidex "weights/$TASK/model.safetensors" --local-dir .
+hf download primotion-ai/Paidex "weights/$TASK/model.safetensors" \
+  --revision 318df468ca0001867e51e976e7857894b58dc49e --local-dir .
 python -m posttrain.infer --config "$CFG" --device cuda --check
 python -m posttrain.infer --config "$CFG" \
   --input observation.npz --metadata observation.json --output command.npy

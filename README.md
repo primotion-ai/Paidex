@@ -20,7 +20,7 @@
 
 ## 📣 Updates
 
-- [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) is available with the [50k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/robocasa-gr1) and a learned joint prior for whole-body inverse kinematics.
+- [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) is available with the [50k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/318df468ca0001867e51e976e7857894b58dc49e/weights/robocasa-gr1) and a learned joint prior for whole-body inverse kinematics.
 - [DexJoCo2](posttrain/README.md#dexjoco2) is available with [training and inference code](posttrain/adapters/dexjoco2) and the [60k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2).
 - [Real-robot post-training](posttrain/adapters/robot/README.md) now supports demonstration fine-tuning and Yuheng-guided reinforcement learning through the Paidex launcher.
 - The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all five simulation benchmarks.
@@ -59,7 +59,7 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 | HandsOn | [Paidex-HandsOn](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/handson) | [HandsOn](posttrain/README.md#handson) |
 | DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
 | DexJoCo2 | [Paidex-DexJoCo2](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2) | [DexJoCo2](posttrain/README.md#dexjoco2) |
-| RoboCasa-GR1 | [Paidex-RoboCasa-GR1](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/robocasa-gr1) | [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) |
+| RoboCasa-GR1 | [Paidex-RoboCasa-GR1](https://huggingface.co/primotion-ai/Paidex/tree/318df468ca0001867e51e976e7857894b58dc49e/weights/robocasa-gr1) | [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) |
 | Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
 ## 📊 Open-Loop Evaluation
