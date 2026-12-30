@@ -94,6 +94,8 @@ def plan(net, cfg, obs, index, seed):
 
     model, coll, norm, device, prior = net
     ic = cfg["inference"]
+    if (ic["flow_steps"], ic["replan"]) != (20, 16):
+        raise ValueError("RoboCasa-GR1 requires 20 denoising steps and 16 actions per plan")
     q = compact(obs["state"])
     if q.ndim != 1:
         raise ValueError("Expected a single absolute state")
@@ -108,7 +110,11 @@ def plan(net, cfg, obs, index, seed):
     )
     valid = torch.as_tensor(ACTIVE).expand(32, -1)
     y = predict_chunk(model, coll, entry, s, valid, device, ic["flow_steps"])
-    return decode(norm.absolute(y, anchor), q, prior), ic["replan"], None
+    commands = decode(norm.absolute(y, anchor), q, prior)
+    # Limit the four non-thumb fingers only when the left hand is closing.
+    fingers = commands[:, 7:11]
+    np.minimum(fingers, 1.1, out=fingers, where=fingers.mean(axis=1, keepdims=True) > 0)
+    return commands, ic["replan"], None
 
 
 def from_env(obs):
