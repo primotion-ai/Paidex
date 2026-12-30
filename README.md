@@ -16,12 +16,15 @@
 
 **Paidex** is a family of vision-language-action models for dexterous manipulation. It learns from first-person videos of human demonstrations paired with hand trajectories.
 
+## 📝 Dense Interaction Captions
+
 **Dense interaction captions** describe the scene, what each hand is doing, and the goal of each action. Aligning these captions with motion helps Paidex distinguish different actions in the same scene and recognize similar skills across scenes.
 
 [Paidex-Human100K-Dense](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Human100K-Dense)
 
 ## 📣 Updates
 
+- We released [Paidex-Human100K-Dense](https://huggingface.co/primotion-ai/Paidex/tree/main/datasets/Paidex-Human100K-Dense) with time-aligned scene and hand descriptions for a subset of NVIDIA PhysicalAI-Human-1M-100K.
 - [RoboCasa-GR1](posttrain/README.md#robocasa-gr1) is available with the [50k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/318df468ca0001867e51e976e7857894b58dc49e/weights/robocasa-gr1) and a learned joint prior for whole-body inverse kinematics.
 - [DexJoCo2](posttrain/README.md#dexjoco2) is available with [training and inference code](posttrain/adapters/dexjoco2) and the [60k checkpoint](https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2).
 - [Real-robot post-training](posttrain/adapters/robot/README.md) now supports demonstration fine-tuning and Yuheng-guided reinforcement learning through the Paidex launcher.
