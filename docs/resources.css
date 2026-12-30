@@ -81,8 +81,21 @@
 }
 .bench-summary span + span { border-left: 1px solid var(--hair); padding-left: 22px; }
 
-/* RoboCasa-GR1 policy comparison */
-.plot .gr-cell { fill: var(--tint); }
-.plot .gr-missing { fill: none; stroke: var(--hair); stroke-dasharray: 3 3; }
-.plot .gr-best { fill: var(--accent); }
-.plot .point text.gr-winner { fill: #fffefa; }
+/* RoboCasa-GR1 overall ranking */
+.suite[data-suite="gr1"] .score-unit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+.suite[data-suite="gr1"] .score-unit span { font-size: .94em; }
+.suite[data-suite="gr1"] .plot-box {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  max-height: none;
+}
+.suite[data-suite="gr1"] .plot { max-height: 290px; }
+.plot .gr-neutral { fill: #ab9786; }
+.plot .gr-track { stroke: #eee7de; }
+.plot .gr-halo { fill: #fce2db; }

@@ -101,7 +101,7 @@
    }));
    focusCurve(-1);draw(1);
    by("plot-copy").textContent=mode?"At the final checkpoint, Paidex-9B follows paired instructions more reliably than Paidex-4B despite similar trajectory errors. All three models use the same data volume.":before;
-   by("scale-ref").href="Paidex.pdf?v=0d6fe8fb4a20#page="+(8+mode);
+   by("scale-ref").href="Paidex.pdf?v=890fd53e0daa#page="+(8+mode);
    by("scale-ref").textContent="Fig. "+(mode+7)+" ↗";
  }
  function tick(t){

@@ -247,6 +247,7 @@
       source: "https://github.com/NVIDIA/Isaac-GR00T/tree/main/examples/robocasa-gr1-tabletop-tasks",
       label: "By policy",
       table: 21,
+      page: 19,
       intro: "Success rates on RoboCasa-GR1 Tabletop across six articulated tasks and 18 rearrangement tasks.",
       columns: ["Policy", "Articulated (%)", "Rearrangement (%)", "Overall (%)"],
       rows: [
@@ -502,30 +503,28 @@
   }
 
   function gr1Plot(m) {
-    const columns = [
-      ["Articulated", 109, 82],
-      ["Rearrangement", 195, 103],
-      ["Overall", 302, 82],
-    ];
-    const best = columns.map((_, j) => Math.max(...m.rows.map(row => Number(row[j + 1]) || 0)));
-    let parts = rect(1, 4, 10, 10, "gr-best") + txt(17, 13.5, "Column best", "key", "start");
-    columns.forEach(([label, x, width]) => {
-      parts += txt(x + width / 2, 13.5, label, "key");
+    const x = (rate) => 116 + (Number(rate) - 80) * 30;
+    let parts = txt(0, 14, "Overall success", "value", "start")
+      + txt(384, 14, "Selected policies", "key", "end");
+    [80, 82, 84, 86].forEach(rate => {
+      parts += line(x(rate), 28, x(rate), 188)
+        + txt(x(rate), 207, rate + "%", "tick");
     });
-    m.rows.slice(0, 5).forEach(([name, ...values], i) => {
-      const y = 22 + i * 29;
-      const gap = (Number(m.rows[0][3]) - Number(values[2])).toFixed(2);
-      const tip = i ? `${name} · ${values[2]}% overall · Paidex +${gap} pp` : "Paidex · 1,034 / 1,200 successful episodes";
-      let cells = txt(1, y + 17, name, i ? "category" : "value emphasis", "start");
-      columns.forEach(([, x, width], j) => {
-        const value = values[j], winner = Number(value) === best[j];
-        const shade = value === "—" ? "gr-missing" : winner ? "gr-best" : "gr-cell";
-        cells += rect(x, y, width, 25, shade);
-        cells += txt(x + width / 2, y + 17, value === "—" ? value : value + "%", winner ? "value gr-winner" : "category");
-      });
-      parts += group(i, tip, cells + rect(0, y, 384, 25, "area"));
+    m.rows.slice(0, 5).forEach(([name, , , rate], i) => {
+      const y = 42 + i * 34;
+      const gap = (Number(m.rows[0][3]) - Number(rate)).toFixed(2);
+      const tip = i ? `${name} · ${rate}% overall · Paidex +${gap} pp` : "Paidex · 1,034 / 1,200 successful episodes";
+      const color = i === 0 ? "primary-fill" : i === 1 ? "gold-fill" : "gr-neutral";
+      parts += group(i, tip,
+        txt(0, y + 4, name, i ? "category" : "value emphasis", "start") +
+        line(x(80), y, x(87), y, "gr-track") +
+        rect(x(80), y - (i ? 0.7 : 1), x(rate) - x(80), i ? 1.4 : 2, color + " sweep") +
+        (i ? "" : dot(x(rate), y, 9, "gr-halo")) +
+        dot(x(rate), y, i ? 4.25 : 5.25, "node " + color) +
+        txt(384, y + 4, rate + "%", i ? "value" : "value emphasis", "end") +
+        rect(0, y - 15, 384, 30, "area"));
     });
-    return plot(parts);
+    return plot(parts, 216);
   }
 
   const plots = { gr1: gr1Plot, dexjoco2: dexjoco2Plot, real: realPlot, hands: handsPlot, dex: dexPlot, bench: benchPlot };
@@ -567,14 +566,10 @@
       <span class="suite-title">${titleMark(key)}<span>${m.name}</span><span class="scope">${m.scope}</span>
       <span class="magnify">${symbol("expand")}</span></span>
       ${markupScore(key)}
-      <span class="score-unit">${m.metric}</span>
+      <span class="score-unit">${m.metric}${key === "gr1" ? "<span>24 tasks · 50 episodes per task</span>" : ""}</span>
       ${key === "bench" ? `<span class="bench-summary">
         <span><b>${m.rows[0].at(-2)}%</b>Mean success</span>
         <span><b>${m.extra.rows.length}</b>Arm–hand pairs</span>
-      </span>` : ""}
-      ${key === "gr1" ? `<span class="bench-summary">
-        <span><b>24</b>Tabletop tasks</span>
-        <span><b>50</b>Episodes per task</span>
       </span>` : ""}
       <span class="plot-box">${plots[key](m)}
         ${m.note ? `<span class="suite-note">${renderNote(m.note)}</span>` : ""}
@@ -712,7 +707,8 @@
         <p class="table-desc">${active.text}</p>
       </div>
       <div class="results-actions">
-        ${m.guide ? `<a href="${m.guide}" target="_blank" rel="noopener">Evaluation guide ${symbol("ext")}</a>` : (active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=0d6fe8fb4a20#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
+        ${chosen === "gr1" ? `<a href="Paidex.pdf?v=890fd53e0daa#page=${m.page}" target="_blank" rel="noopener">Paper · Table ${m.table} ${symbol("ext")}</a>` : ""}
+        ${m.guide ? `<a href="${m.guide}" target="_blank" rel="noopener">Evaluation guide ${symbol("ext")}</a>` : (active.sources || [active]).map(ref => `<a href="Paidex.pdf?v=890fd53e0daa#page=${ref.page}" target="_blank" rel="noopener">Paper · Table ${ref.table} ${symbol("ext")}</a>`).join("")}
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
         ${chosen === "gr1" ? "" : `<button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>`}
       </div>`;
